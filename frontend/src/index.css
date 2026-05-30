@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brew-amber: #d97706;
+  --brew-dark: #1c1008;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #0f0a04;
+  color: #f5e6c8;
+  min-height: 100vh;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1c1008; }
+::-webkit-scrollbar-thumb { background: #78350f; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #d97706; }
+
+/* Recharts override for dark theme */
+.recharts-text { fill: #d6b896 !important; }
+.recharts-cartesian-axis-line { stroke: #3d2b12 !important; }
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line { stroke: #2a1a08 !important; }
+.recharts-tooltip-wrapper { z-index: 50; }
+
+/* Glow effects */
+.glow-amber {
+  box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+}
+.glow-red { box-shadow: 0 0 15px rgba(239, 68, 68, 0.15); }
+.glow-purple { box-shadow: 0 0 15px rgba(139, 92, 246, 0.15); }
+.glow-pink { box-shadow: 0 0 15px rgba(236, 72, 153, 0.15); }
+.glow-green { box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); }
+
+/* Molecule badge */
+.mol-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* Timeline connector */
+.timeline-step::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 24px;
+  background: linear-gradient(to bottom, #d97706, transparent);
+  transform: translateX(-50%);
+}
+
+/* Input range custom */
+input[type=range] {
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: #3d2b12;
+  outline: none;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #d97706;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(217, 119, 6, 0.4);
+}
+
+/* Animated progress bar */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #3d2b12 25%, #78350f 50%, #3d2b12 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Classification color pills */
+.pill-antioxidante { background: #14532d; color: #86efac; }
+.pill-hepatotóxico { background: #450a0a; color: #fca5a5; }
+.pill-neurotóxico { background: #2e1065; color: #c4b5fd; }
+.pill-cardioprotetor { background: #500724; color: #fbcfe8; }
+.pill-nutricional { background: #1c1917; color: #d6d3d1; }
+.pill-psicoativo { background: #1e1b4b; color: #a5b4fc; }
+.pill-osteoprotetor { background: #451a03; color: #fed7aa; }
+.pill-fitoestrogênio { background: #4a044e; color: #f5d0fe; }

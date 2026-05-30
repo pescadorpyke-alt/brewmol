@@ -1,0 +1,382 @@
+[
+  {
+    "id": "lions_mane",
+    "name": "Lion's Mane (Juba de Leão)",
+    "key_compounds": ["hericenones", "erinacinas"],
+    "effects": {
+      "neuroprotection": 0.92,
+      "focus": 0.75,
+      "relaxation": 0.10,
+      "anti_inflammatory": 0.40,
+      "cardiovascular": 0.20,
+      "adaptogenic": 0.50,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 0.3,
+    "dose_max_g": 1.5,
+    "brew_compatible": ["chá", "fermentado", "shot"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "bacopa",
+    "name": "Bacopa monnieri",
+    "key_compounds": ["bacosides", "bacosaponins"],
+    "effects": {
+      "neuroprotection": 0.80,
+      "focus": 0.85,
+      "relaxation": 0.25,
+      "anti_inflammatory": 0.45,
+      "cardiovascular": 0.15,
+      "adaptogenic": 0.55,
+      "gabaergic": 0.10
+    },
+    "dose_min_g": 0.2,
+    "dose_max_g": 1.0,
+    "brew_compatible": ["chá", "shot", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "ginkgo",
+    "name": "Ginkgo biloba",
+    "key_compounds": ["ginkgolídeos", "bilobalida", "flavonóides"],
+    "effects": {
+      "neuroprotection": 0.75,
+      "focus": 0.70,
+      "relaxation": 0.05,
+      "anti_inflammatory": 0.35,
+      "cardiovascular": 0.60,
+      "adaptogenic": 0.30,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 0.1,
+    "dose_max_g": 0.6,
+    "brew_compatible": ["chá", "shot"],
+    "contains_alcohol": false,
+    "conflicts": ["kava"]
+  },
+  {
+    "id": "rhodiola",
+    "name": "Rhodiola rosea",
+    "key_compounds": ["rosavinas", "salidrosídeo"],
+    "effects": {
+      "neuroprotection": 0.55,
+      "focus": 0.70,
+      "relaxation": 0.45,
+      "anti_inflammatory": 0.30,
+      "cardiovascular": 0.35,
+      "adaptogenic": 0.90,
+      "gabaergic": 0.10
+    },
+    "dose_min_g": 0.2,
+    "dose_max_g": 1.0,
+    "brew_compatible": ["chá", "fermentado", "shot"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "ashwagandha",
+    "name": "Ashwagandha (KSM-66)",
+    "key_compounds": ["withanolídeos", "withaferinas"],
+    "effects": {
+      "neuroprotection": 0.50,
+      "focus": 0.40,
+      "relaxation": 0.65,
+      "anti_inflammatory": 0.60,
+      "cardiovascular": 0.30,
+      "adaptogenic": 0.95,
+      "gabaergic": 0.20
+    },
+    "dose_min_g": 0.3,
+    "dose_max_g": 1.5,
+    "brew_compatible": ["chá", "latte", "shot"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "kava",
+    "name": "Kava Kava (raiz nobre)",
+    "key_compounds": ["kavalactonas", "kawaína", "metisticiína"],
+    "effects": {
+      "neuroprotection": 0.05,
+      "focus": 0.00,
+      "relaxation": 0.95,
+      "anti_inflammatory": 0.20,
+      "cardiovascular": 0.00,
+      "adaptogenic": 0.10,
+      "gabaergic": 0.90
+    },
+    "dose_min_g": 2.0,
+    "dose_max_g": 10.0,
+    "brew_compatible": ["chá", "kava tradicional"],
+    "contains_alcohol": false,
+    "conflicts": ["mate", "ginkgo"]
+  },
+  {
+    "id": "valerian",
+    "name": "Valeriana officinalis",
+    "key_compounds": ["ácido valerênico", "valeranona", "GABA endógeno"],
+    "effects": {
+      "neuroprotection": 0.05,
+      "focus": 0.00,
+      "relaxation": 0.80,
+      "anti_inflammatory": 0.10,
+      "cardiovascular": 0.05,
+      "adaptogenic": 0.10,
+      "gabaergic": 0.75
+    },
+    "dose_min_g": 0.5,
+    "dose_max_g": 3.0,
+    "brew_compatible": ["chá", "fermentado"],
+    "contains_alcohol": false,
+    "conflicts": ["mate"]
+  },
+  {
+    "id": "passiflora",
+    "name": "Passiflora incarnata",
+    "key_compounds": ["crisina", "vitexina", "apigenina"],
+    "effects": {
+      "neuroprotection": 0.10,
+      "focus": 0.05,
+      "relaxation": 0.70,
+      "anti_inflammatory": 0.20,
+      "cardiovascular": 0.10,
+      "adaptogenic": 0.20,
+      "gabaergic": 0.65
+    },
+    "dose_min_g": 0.5,
+    "dose_max_g": 2.5,
+    "brew_compatible": ["chá", "fermentado", "kombuchá"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "mosaic_hop",
+    "name": "Lúpulo Mosaic (dry-hop)",
+    "key_compounds": ["linalool", "mirceno", "xanthohumol"],
+    "effects": {
+      "neuroprotection": 0.15,
+      "focus": 0.05,
+      "relaxation": 0.65,
+      "anti_inflammatory": 0.40,
+      "cardiovascular": 0.20,
+      "adaptogenic": 0.10,
+      "gabaergic": 0.50
+    },
+    "dose_min_g": 1.0,
+    "dose_max_g": 5.0,
+    "brew_compatible": ["fermentado", "cerveja artesanal", "dry-hop"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "turmeric_piperine",
+    "name": "Cúrcuma + Piperina",
+    "key_compounds": ["curcumina", "piperina"],
+    "effects": {
+      "neuroprotection": 0.45,
+      "focus": 0.20,
+      "relaxation": 0.10,
+      "anti_inflammatory": 0.95,
+      "cardiovascular": 0.40,
+      "adaptogenic": 0.35,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 0.5,
+    "dose_max_g": 3.0,
+    "brew_compatible": ["chá", "shot", "latte dourado"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "boswellia",
+    "name": "Boswellia serrata",
+    "key_compounds": ["ácidos bosweélicos", "AKBA"],
+    "effects": {
+      "neuroprotection": 0.30,
+      "focus": 0.10,
+      "relaxation": 0.10,
+      "anti_inflammatory": 0.90,
+      "cardiovascular": 0.20,
+      "adaptogenic": 0.25,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 0.3,
+    "dose_max_g": 1.5,
+    "brew_compatible": ["chá", "shot"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "astaxanthin",
+    "name": "Astaxantina",
+    "key_compounds": ["astaxantina (carotenóide)"],
+    "effects": {
+      "neuroprotection": 0.40,
+      "focus": 0.15,
+      "relaxation": 0.05,
+      "anti_inflammatory": 0.85,
+      "cardiovascular": 0.60,
+      "adaptogenic": 0.20,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 0.02,
+    "dose_max_g": 0.12,
+    "brew_compatible": ["chá", "shot", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "hibiscus",
+    "name": "Hibisco (Hibiscus sabdariffa)",
+    "key_compounds": ["antocianinas", "ácido hibístico", "quercetina"],
+    "effects": {
+      "neuroprotection": 0.15,
+      "focus": 0.10,
+      "relaxation": 0.15,
+      "anti_inflammatory": 0.60,
+      "cardiovascular": 0.80,
+      "adaptogenic": 0.15,
+      "gabaergic": 0.05
+    },
+    "dose_min_g": 2.0,
+    "dose_max_g": 8.0,
+    "brew_compatible": ["chá", "fermentado", "kombuchá", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "elderflower",
+    "name": "Flor de Sabugueiro",
+    "key_compounds": ["rutina", "quercetina", "ácido clorogênico"],
+    "effects": {
+      "neuroprotection": 0.20,
+      "focus": 0.10,
+      "relaxation": 0.20,
+      "anti_inflammatory": 0.65,
+      "cardiovascular": 0.60,
+      "adaptogenic": 0.10,
+      "gabaergic": 0.10
+    },
+    "dose_min_g": 1.0,
+    "dose_max_g": 5.0,
+    "brew_compatible": ["chá", "fermentado", "cerveja artesanal"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "cacao_nibs",
+    "name": "Cacau (nibs)",
+    "key_compounds": ["teobromina", "flavanóis", "epicatequina"],
+    "effects": {
+      "neuroprotection": 0.30,
+      "focus": 0.50,
+      "relaxation": 0.20,
+      "anti_inflammatory": 0.55,
+      "cardiovascular": 0.75,
+      "adaptogenic": 0.25,
+      "gabaergic": 0.05
+    },
+    "dose_min_g": 3.0,
+    "dose_max_g": 15.0,
+    "brew_compatible": ["chá", "fermentado", "cerveja artesanal", "latte"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "beet_root",
+    "name": "Beterraba (nitrato → NO)",
+    "key_compounds": ["nitrato", "betaína", "antocianinas"],
+    "effects": {
+      "neuroprotection": 0.15,
+      "focus": 0.20,
+      "relaxation": 0.10,
+      "anti_inflammatory": 0.35,
+      "cardiovascular": 0.95,
+      "adaptogenic": 0.20,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 3.0,
+    "dose_max_g": 12.0,
+    "brew_compatible": ["shot", "cold brew", "fermentado"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "matcha",
+    "name": "Matcha (L-teanina + cafeína baixa)",
+    "key_compounds": ["L-teanina", "cafeína", "EGCG"],
+    "effects": {
+      "neuroprotection": 0.40,
+      "focus": 0.90,
+      "relaxation": 0.35,
+      "anti_inflammatory": 0.40,
+      "cardiovascular": 0.25,
+      "adaptogenic": 0.30,
+      "gabaergic": 0.30
+    },
+    "dose_min_g": 1.0,
+    "dose_max_g": 4.0,
+    "brew_compatible": ["chá", "latte", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": ["kava", "valerian"]
+  },
+  {
+    "id": "mate",
+    "name": "Erva-Mate",
+    "key_compounds": ["cafeína", "teobromina", "ácidos clorogênicos"],
+    "effects": {
+      "neuroprotection": 0.30,
+      "focus": 0.80,
+      "relaxation": 0.05,
+      "anti_inflammatory": 0.50,
+      "cardiovascular": 0.45,
+      "adaptogenic": 0.25,
+      "gabaergic": 0.00
+    },
+    "dose_min_g": 2.0,
+    "dose_max_g": 8.0,
+    "brew_compatible": ["chá", "tereré", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": ["kava", "valerian"]
+  },
+  {
+    "id": "l_theanine",
+    "name": "L-Teanina (pó)",
+    "key_compounds": ["L-teanina"],
+    "effects": {
+      "neuroprotection": 0.35,
+      "focus": 0.55,
+      "relaxation": 0.60,
+      "anti_inflammatory": 0.15,
+      "cardiovascular": 0.15,
+      "adaptogenic": 0.30,
+      "gabaergic": 0.45
+    },
+    "dose_min_g": 0.1,
+    "dose_max_g": 0.4,
+    "brew_compatible": ["chá", "fermentado", "shot", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": []
+  },
+  {
+    "id": "cbd",
+    "name": "CBD Isolato ⚠️",
+    "key_compounds": ["cannabidiol", "CBD"],
+    "effects": {
+      "neuroprotection": 0.45,
+      "focus": 0.20,
+      "relaxation": 0.80,
+      "anti_inflammatory": 0.70,
+      "cardiovascular": 0.25,
+      "adaptogenic": 0.40,
+      "gabaergic": 0.55
+    },
+    "dose_min_g": 0.01,
+    "dose_max_g": 0.05,
+    "brew_compatible": ["chá", "shot", "cold brew"],
+    "contains_alcohol": false,
+    "conflicts": []
+  }
+]

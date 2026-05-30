@@ -1,0 +1,536 @@
+{
+  "molecules": [
+    {
+      "id": "ethanol",
+      "name": "Etanol",
+      "formula": "C2H5OH",
+      "molar_mass": 46.07,
+      "origin": ["levedura"],
+      "typical_concentration_mg_L": 40000,
+      "metabolic_pathway": "Absorvido no intestino delgado; metabolizado no fígado via álcool desidrogenase (ADH) → acetaldeído → acetato via aldeído desidrogenase (ALDH); gera excesso de NADH alterando relação NAD+/NADH",
+      "primary_target_organ": "fígado",
+      "target_organs": ["fígado", "cérebro", "coração", "pâncreas"],
+      "physiological_effect": "Depressor do SNC via potenciação GABA-A e inibição NMDA; vasodilatador periférico; inibe gliconeogênese hepática; cardioprotetor em baixas doses (aumenta HDL)",
+      "mechanisms": [
+        {"receptor": "GABA-A", "action": "potenciador positivo", "effect": "sedação, ansiolítico"},
+        {"receptor": "NMDA", "action": "antagonista", "effect": "amnésia, sedação"},
+        {"enzyme": "ADH", "action": "substrato", "effect": "produção de acetaldeído"},
+        {"enzyme": "ALDH", "action": "substrato", "effect": "conversão para acetato"}
+      ],
+      "beneficial_threshold_mg_L": 5000,
+      "toxic_threshold_mg_L": 80000,
+      "classification": ["psicoativo", "hepatotóxico", "cardioprotetor_baixa_dose"],
+      "notes": "Metabolismo satura ADH a ~10g/h em adulto médio; etanol residual circula e atinge SNC"
+    },
+    {
+      "id": "acetaldehyde",
+      "name": "Acetaldeído",
+      "formula": "C2H4O",
+      "molar_mass": 44.05,
+      "origin": ["levedura", "oxidação_etanol"],
+      "typical_concentration_mg_L": 5,
+      "metabolic_pathway": "Intermediário do metabolismo do etanol; ALDH2 converte para acetato no fígado; forma adutos com proteínas (hemoglobina, albumina) e DNA",
+      "primary_target_organ": "fígado",
+      "target_organs": ["fígado", "cérebro", "mucosa_gástrica"],
+      "physiological_effect": "Altamente reativo; forma adutos proteicos causando disfunção hepática; inibe reparo de DNA; responsável por ressaca, rubor facial (deficiência ALDH2)",
+      "mechanisms": [
+        {"enzyme": "ALDH2", "action": "substrato", "effect": "detoxificação para acetato"},
+        {"target": "DNA", "action": "aduto_covalente", "effect": "mutagênico"},
+        {"target": "proteínas_hepáticas", "action": "aduto_covalente", "effect": "disfunção hepática"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 0.5,
+      "classification": ["hepatotóxico", "neurotóxico", "carcinogênico_grupo1"],
+      "notes": "IARC Grupo 1 carcinogênico; acumula em indivíduos com polimorfismo ALDH2*2 (comum em asiáticos)"
+    },
+    {
+      "id": "xanthohumol",
+      "name": "Xanthumol",
+      "formula": "C21H22O5",
+      "molar_mass": 354.4,
+      "origin": ["lúpulo"],
+      "typical_concentration_mg_L": 0.2,
+      "metabolic_pathway": "Absorção intestinal parcial; metabolizado por CYP1A2 e CYP3A4; pode isomerizar para 8-prenilnaringenina (fitoestrogênio) no intestino",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["fígado", "cólon", "mama", "próstata"],
+      "physiological_effect": "Induz apoptose em células tumorais via inibição NF-κB; antiproliferativo; antioxidante (IC50 baixo contra radical DPPH); inibitório da angiogênese tumoral",
+      "mechanisms": [
+        {"pathway": "NF-κB", "action": "inibidor", "effect": "anticarcinogênico, anti-inflamatório"},
+        {"pathway": "apoptose", "action": "indutor (caspase-3/7)", "effect": "morte de células cancerígenas"},
+        {"enzyme": "CYP1A2", "action": "inibidor", "effect": "interação com fármacos"}
+      ],
+      "beneficial_threshold_mg_L": 0.1,
+      "toxic_threshold_mg_L": null,
+      "classification": ["antioxidante", "anticarcinogênico", "anti-inflamatório"],
+      "notes": "Concentração na cerveja baixa devido à isomerização na fervura; lúpulo a frio preserva mais"
+    },
+    {
+      "id": "iso_alpha_acids",
+      "name": "Iso-alfa-ácidos (iso-humulona)",
+      "formula": "C21H30O5",
+      "molar_mass": 378.5,
+      "origin": ["lúpulo"],
+      "typical_concentration_mg_L": 30,
+      "metabolic_pathway": "Absorção intestinal; metabolismo hepático via glucuronidação; ativação de PPAR-α e PPAR-γ",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["fígado", "tecido_adiposo", "intestino"],
+      "physiological_effect": "Ativam receptores PPAR melhorando sensibilidade à insulina; inibem NF-κB reduzindo inflamação sistêmica; modulam microbiota intestinal; antibacteriano contra gram-positivos",
+      "mechanisms": [
+        {"receptor": "PPAR-α", "action": "agonista", "effect": "β-oxidação de ácidos graxos, reduz triglicérides"},
+        {"receptor": "PPAR-γ", "action": "agonista", "effect": "sensibilizador de insulina"},
+        {"pathway": "NF-κB", "action": "inibidor", "effect": "anti-inflamatório"}
+      ],
+      "beneficial_threshold_mg_L": 15,
+      "toxic_threshold_mg_L": 200,
+      "classification": ["anti-inflamatório", "cardioprotetor", "antidiabético"],
+      "notes": "Responsável pelo amargor da cerveja (IBU); isômeros cis mais amargos e bioativos"
+    },
+    {
+      "id": "thujone",
+      "name": "Thujonaa",
+      "formula": "C10H16O",
+      "molar_mass": 152.23,
+      "origin": ["artemísia", "ervas_medievais"],
+      "typical_concentration_mg_L": 0.5,
+      "metabolic_pathway": "Rápida absorção; metabolismo por CYP2C19 e CYP3A4; conjugação com glutationa; excreção urinária",
+      "primary_target_organ": "cérebro",
+      "target_organs": ["cérebro", "fígado", "rins"],
+      "physiological_effect": "Antagonista competitivo GABA-A no sítio picrotoxina; em doses altas provoca convulsões; em doses baixas pode causar estimulação paradoxal; neurotóxico em doses elevadas",
+      "mechanisms": [
+        {"receptor": "GABA-A", "action": "antagonista (sítio picrotoxina)", "effect": "convulsivante, excitador em altas doses"},
+        {"enzyme": "CYP2C19", "action": "substrato", "effect": "metabolismo variável por polimorfismo"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 5,
+      "classification": ["neurotóxico", "psicoativo", "convulsivante_altas_doses"],
+      "notes": "Regulado pela UE (max 0.5mg/L bebidas alcoólicas); presente no absinto e cervejas medievais (gruit)"
+    },
+    {
+      "id": "myrcene",
+      "name": "Mirceno",
+      "formula": "C10H16",
+      "molar_mass": 136.23,
+      "origin": ["lúpulo"],
+      "typical_concentration_mg_L": 15,
+      "metabolic_pathway": "Altamente volátil; absorção pulmonar e GI; metabolismo via CYP450; conjugação com glucuronídeo",
+      "primary_target_organ": "SNC",
+      "target_organs": ["cérebro", "sistema_muscular"],
+      "physiological_effect": "Sedativo leve; potencializa efeito do pentobarbital; relaxante muscular; analgésico leve via sistema opioide endógeno; anticolinérgico parcial",
+      "mechanisms": [
+        {"pathway": "sistema_opioide", "action": "modulador", "effect": "analgésico leve, sedativo"},
+        {"receptor": "muscarínico", "action": "anticolinérgico_parcial", "effect": "broncodilatação leve"}
+      ],
+      "beneficial_threshold_mg_L": 5,
+      "toxic_threshold_mg_L": 100,
+      "classification": ["sedativo_leve", "anti-inflamatório", "analgésico_leve"],
+      "notes": "Principal terpeno do lúpulo; altamente volátil, perdido na fervura; preservado em dry-hopping"
+    },
+    {
+      "id": "pyridoxine",
+      "name": "Vitamina B6 (Piridoxina)",
+      "formula": "C8H11NO3",
+      "molar_mass": 169.18,
+      "origin": ["malte_cevada", "levedura"],
+      "typical_concentration_mg_L": 0.4,
+      "metabolic_pathway": "Fosforilada a piridoxal-5-fosfato (PLP) no fígado; cofator enzimático para >100 enzimas; excreção renal de excesso",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["fígado", "cérebro", "sistema_imune", "eritrócitos"],
+      "physiological_effect": "Cofator essencial na síntese de neurotransmissores (serotonina, dopamina, GABA); metabolismo de aminoácidos; síntese de hemoglobina; redução de homocisteína",
+      "mechanisms": [
+        {"enzyme": "DOPA_descarboxilase", "action": "cofator_PLP", "effect": "síntese de dopamina e serotonina"},
+        {"enzyme": "cistationina_β-sintase", "action": "cofator", "effect": "metabolismo de homocisteína"},
+        {"enzyme": "aminotransferases", "action": "cofator_PLP", "effect": "transamidação de aminoácidos"}
+      ],
+      "beneficial_threshold_mg_L": 0.1,
+      "toxic_threshold_mg_L": null,
+      "classification": ["nutricional", "neuroprotetor", "cardioprotetor"],
+      "notes": "Cerveja contribui significativamente para ingestão diária de B6 (~10% da DRI por 330mL)"
+    },
+    {
+      "id": "folate",
+      "name": "Folato (Vitamina B9)",
+      "formula": "C19H19N7O6",
+      "molar_mass": 441.4,
+      "origin": ["malte_cevada", "levedura"],
+      "typical_concentration_mg_L": 0.04,
+      "metabolic_pathway": "Absorção intestinal via transportador de folato reduzido (RFC1); convertido a 5-MTHF no fígado; essencial para ciclo do metilato e síntese de nucleotídeos",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["medula_óssea", "neurônios", "mucosa_intestinal"],
+      "physiological_effect": "Essencial para síntese de DNA e divisão celular; reduz homocisteína plasmática (fator de risco cardiovascular); crítico no desenvolvimento neural fetal; deficiência → anemia megaloblástica",
+      "mechanisms": [
+        {"enzyme": "MTHFR", "action": "substrato_metabólico", "effect": "síntese de 5-MTHF para remetilação de homocisteína"},
+        {"pathway": "síntese_purina_timidina", "action": "cofator", "effect": "replicação DNA"}
+      ],
+      "beneficial_threshold_mg_L": 0.02,
+      "toxic_threshold_mg_L": null,
+      "classification": ["nutricional", "cardioprotetor", "neuroprotetor"],
+      "notes": "Etanol inibe absorção de folato e aumenta excreção renal; cerveja é fonte mas álcool antagoniza benefício"
+    },
+    {
+      "id": "orthosilicic_acid",
+      "name": "Ácido Ortosilícico (Silício Solúvel)",
+      "formula": "Si(OH)4",
+      "molar_mass": 96.11,
+      "origin": ["malte_cevada", "água"],
+      "typical_concentration_mg_L": 20,
+      "metabolic_pathway": "Absorção intestinal como ácido ortosilícico; distribuição sistêmica; excrição renal; incorporação em tecido ósseo e cartilagens",
+      "primary_target_organ": "ossos",
+      "target_organs": ["ossos", "articulações", "pele", "cabelo"],
+      "physiological_effect": "Essencial para formação de colágeno tipo I e mineralização óssea; estimula osteoblastos; inibe osteoclastos; associado a maior densidade mineral óssea",
+      "mechanisms": [
+        {"cell": "osteoblasto", "action": "estimulação_diferenciação", "effect": "formação óssea aumentada"},
+        {"pathway": "colágeno_tipo_I", "action": "cofator_síntese", "effect": "matriz óssea e cartilaginosa reforçada"}
+      ],
+      "beneficial_threshold_mg_L": 10,
+      "toxic_threshold_mg_L": null,
+      "classification": ["nutricional", "osteoprotetor"],
+      "notes": "Cerveja é uma das melhores fontes alimentares de silício biodisponível; malte de cevada > 25mg/L"
+    },
+    {
+      "id": "maltose",
+      "name": "Maltose",
+      "formula": "C12H22O11",
+      "molar_mass": 342.3,
+      "origin": ["malte_cevada"],
+      "typical_concentration_mg_L": 50000,
+      "metabolic_pathway": "Hidrolisada por maltase intestinal em 2 moléculas de glicose; absorção via SGLT1; metabolismo glicolítico/glicogênio hepático",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["fígado", "músculo", "pâncreas"],
+      "physiological_effect": "Fonte de energia; eleva glicemia (índice glicêmico ~105, maior que sacarose); estimula secreção de insulina; contribui para carga calórica",
+      "mechanisms": [
+        {"enzyme": "maltase_intestinal", "action": "substrato", "effect": "hidrólise a 2x glicose"},
+        {"hormone": "insulina", "action": "secretagogo", "effect": "captação de glicose por tecidos"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": null,
+      "classification": ["nutricional", "glicêmico"],
+      "notes": "Principal carboidrato fermentável do mosto; residual na cerveja final ~2-8g/L dependendo da fermentação"
+    },
+    {
+      "id": "glucose",
+      "name": "Glicose",
+      "formula": "C6H12O6",
+      "molar_mass": 180.16,
+      "origin": ["malte_cevada", "mel", "adjuntos"],
+      "typical_concentration_mg_L": 1000,
+      "metabolic_pathway": "Absorção via SGLT1/GLUT2; glicólise em todas as células; armazenamento como glicogênio no fígado e músculo; conversão em ácidos graxos via lipogênese quando em excesso",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["fígado", "músculo", "cérebro", "pâncreas"],
+      "physiological_effect": "Combustível primário celular; alta carga glicêmica eleva insulina e IGF-1; excesso favorece lipogênese hepática e resistência à insulina",
+      "mechanisms": [
+        {"transporter": "GLUT2", "action": "substrato", "effect": "captação hepática proporcional à glicemia"},
+        {"hormone": "insulina", "action": "secretagogo_potente", "effect": "captação periférica de glicose"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": null,
+      "classification": ["nutricional", "glicêmico"],
+      "notes": "Preferida pela levedura sobre maltose; consumida primeiro na fermentação (efeito Crabtree)"
+    },
+    {
+      "id": "diacetyl",
+      "name": "Diacetil (2,3-butanodiona)",
+      "formula": "C4H6O2",
+      "molar_mass": 86.09,
+      "origin": ["levedura"],
+      "typical_concentration_mg_L": 0.1,
+      "metabolic_pathway": "Formado por oxidação espontânea de acetolactato; reduzido a acetoína e 2,3-butanodiol pela levedura (reabsorção); metabolismo hepático menor",
+      "primary_target_organ": "cérebro",
+      "target_organs": ["cérebro", "pulmões"],
+      "physiological_effect": "Neuroinflamatório em exposição crônica ocupacional (doença das pipocas/bronquiolite obliterante); na cerveja em baixa concentração: off-flavor butírico sem efeito fisiológico significativo",
+      "mechanisms": [
+        {"pathway": "neuroinflamação", "action": "indutor_microglia (exposição_crônica)", "effect": "neurotóxico ocupacional"},
+        {"enzyme": "acetolatato_sintase", "action": "precursor_metabólico", "effect": "produção durante crescimento levedura"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 50,
+      "classification": ["neurotóxico_crônico_ocupacional"],
+      "notes": "Threshold sensorial ~0.05-0.15mg/L; leveduras saudáveis reabsorvem durante lagering/condicionamento"
+    },
+    {
+      "id": "ethyl_acetate",
+      "name": "Acetato de Etila",
+      "formula": "C4H8O2",
+      "molar_mass": 88.11,
+      "origin": ["levedura"],
+      "typical_concentration_mg_L": 25,
+      "metabolic_pathway": "Hidrolisado por esterases para etanol e acetato; metabolismo hepático; altamente volátil",
+      "primary_target_organ": "SNC",
+      "target_organs": ["SNC", "pulmões"],
+      "physiological_effect": "Depressor SNC em altas concentrações; irritante de mucosas em concentração elevada; em concentração normal de cerveja: contribui ao aroma (solvente frutado) sem efeito fisiológico relevante",
+      "mechanisms": [
+        {"enzyme": "esterase", "action": "substrato_hidrólise", "effect": "liberação de etanol e acetato"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 200,
+      "classification": ["neutro_concentração_normal"],
+      "notes": "Éster mais abundante em cervejas de alta fermentação; produzido pela enzima álcool acetil-transferase (ATF1) da levedura"
+    },
+    {
+      "id": "isoamyl_acetate",
+      "name": "Acetato de Isoamila",
+      "formula": "C7H14O2",
+      "molar_mass": 130.19,
+      "origin": ["levedura"],
+      "typical_concentration_mg_L": 3,
+      "metabolic_pathway": "Hidrolisado por esterases; isoamil álcool liberado é metabolizado no fígado",
+      "primary_target_organ": "SNC",
+      "target_organs": ["SNC"],
+      "physiological_effect": "Em concentrações de cerveja: nenhum efeito fisiológico significativo além da contribuição ao flavor (banana); álcool isoamílico em altas concentrações é parte dos álcoois superiores fusel",
+      "mechanisms": [
+        {"pathway": "via_fusel", "action": "produto_Ehrlich", "effect": "formado de leucina via transaminação + descarboxilação"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 30,
+      "classification": ["neutro_concentração_normal"],
+      "notes": "Característico de cervejas de trigo (hefeweizen); controlado por temperatura de fermentação"
+    },
+    {
+      "id": "ferulic_acid",
+      "name": "Ácido Ferúlico",
+      "formula": "C10H10O4",
+      "molar_mass": 194.19,
+      "origin": ["malte_cevada", "malte_trigo"],
+      "typical_concentration_mg_L": 2,
+      "metabolic_pathway": "Absorção intestinal após hidrólise de ésteres; metabolismo por microbiana intestinal; excreção como sulfatos e glucuronídeos",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["cólon", "fígado", "sistema_cardiovascular"],
+      "physiological_effect": "Potente antioxidante; inibe peroxidação lipídica; neuroprotetor (reduz placas Aβ em modelo Alzheimer); anti-inflamatório via inibição COX-2; precursor de 4-vinilguaiacol (aroma)",
+      "mechanisms": [
+        {"enzyme": "COX-2", "action": "inibidor", "effect": "anti-inflamatório"},
+        {"pathway": "peroxidação_lipídica", "action": "inibidor", "effect": "proteção de LDL oxidado"},
+        {"pathway": "via_Nrf2", "action": "ativador", "effect": "upregulation de enzimas antioxidantes"}
+      ],
+      "beneficial_threshold_mg_L": 0.5,
+      "toxic_threshold_mg_L": null,
+      "classification": ["antioxidante", "neuroprotetor", "cardioprotetor"],
+      "notes": "Liberado por β-glucanase e xilanase durante mosturação a 40-45°C; precursor do 4-vinilguaiacol em hefeweizens"
+    },
+    {
+      "id": "catechin",
+      "name": "Catequina",
+      "formula": "C15H14O6",
+      "molar_mass": 290.27,
+      "origin": ["malte_cevada", "malte_trigo"],
+      "typical_concentration_mg_L": 20,
+      "metabolic_pathway": "Absorção intestinal limitada (~20%); metabolismo por microbiota colônica; extensiva conjugação hepática (glucuronidação, sulfatação, metilação)",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["cólon", "cardiovascular", "fígado"],
+      "physiological_effect": "Antioxidante flavonoide; inibe agregação plaquetária; reduz LDL oxidado; modulação favorável de microbiota intestinal; quelante de metais (Fe2+, Cu2+)",
+      "mechanisms": [
+        {"target": "LDL_oxidado", "action": "inibidor_peroxidação", "effect": "cardioprotetor"},
+        {"target": "plaquetas", "action": "anti-agregante", "effect": "antitrombótico"},
+        {"target": "microbiota", "action": "prebiótico", "effect": "aumento de Bifidobacterium"}
+      ],
+      "beneficial_threshold_mg_L": 5,
+      "toxic_threshold_mg_L": null,
+      "classification": ["antioxidante", "cardioprotetor", "anti-inflamatório"],
+      "notes": "Responsável pela turbidez em cervejas não-filtradas; forma complexos com proteínas"
+    },
+    {
+      "id": "8_prenylnaringenin",
+      "name": "8-Prenilnaringenina (8-PN)",
+      "formula": "C20H20O5",
+      "molar_mass": 340.37,
+      "origin": ["lúpulo"],
+      "typical_concentration_mg_L": 0.03,
+      "metabolic_pathway": "Absorção intestinal; metabolismo por CYP1A1/CYP1B1; enterolactona e metabolitos estrógênicos; circulação enterohepática",
+      "primary_target_organ": "sistema_endócrino",
+      "target_organs": ["útero", "mama", "ossos", "cérebro"],
+      "physiological_effect": "Fitoestrogênio mais potente conhecido; agonista ERα e ERβ; alivia sintomas de menopausa; pode estimular crescimento de células ER+ de câncer de mama; protetor ósseo via ativação ERβ em osteoblastos",
+      "mechanisms": [
+        {"receptor": "ERα", "action": "agonista_parcial", "effect": "efeitos estrogênicos em mama, útero"},
+        {"receptor": "ERβ", "action": "agonista", "effect": "proteção óssea, efeitos neuroprotetores"},
+        {"pathway": "aromatase", "action": "inibidor", "effect": "reduz síntese de estrogênio endógeno"}
+      ],
+      "beneficial_threshold_mg_L": 0.01,
+      "toxic_threshold_mg_L": 0.1,
+      "classification": ["fitoestrogênio", "osteoprotetor", "endócrino_ativo"],
+      "notes": "Derivado do isoxantumol; concentração baixa em cerveja normal, maior em lúpulo fresco/dry-hop; contraindicado em câncer de mama ER+"
+    },
+    {
+      "id": "isoamyl_alcohol",
+      "name": "Álcool Isoamílico (3-metil-1-butanol)",
+      "formula": "C5H12O",
+      "molar_mass": 88.15,
+      "origin": ["levedura"],
+      "typical_concentration_mg_L": 50,
+      "metabolic_pathway": "Metabolismo hepático via ADH e ALDH; mais lento que etanol; contribui para toxicidade de 'bebidas escuras' (fusel)",
+      "primary_target_organ": "SNC",
+      "target_organs": ["SNC", "fígado"],
+      "physiological_effect": "Contribui para intensidade da ressaca; depressor SNC mais potente que etanol por molécula; hepatotóxico em altas concentrações",
+      "mechanisms": [
+        {"enzyme": "ADH", "action": "substrato", "effect": "metabolismo mais lento que etanol, acumula"},
+        {"receptor": "GABA-A", "action": "potenciador", "effect": "sedação adicionada ao etanol"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 400,
+      "classification": ["hepatotóxico", "neurotóxico_altas_doses"],
+      "notes": "Faz parte dos 'álcoois fusel'; altas temperaturas de fermentação aumentam produção"
+    },
+    {
+      "id": "dms",
+      "name": "Dimetil sulfeto (DMS)",
+      "formula": "C2H6S",
+      "molar_mass": 62.13,
+      "origin": ["malte_cevada", "fervura"],
+      "typical_concentration_mg_L": 0.05,
+      "metabolic_pathway": "Rápida absorção; metabolismo a DMSO por flavina mono-oxigenase; excreção pulmonar e urinária",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["pulmões", "mucosa_gástrica"],
+      "physiological_effect": "Antioxidante leve em baixas concentrações; odor característico de milho cozido; pode ter propriedades antimicrobianas leves; irritante em altas concentrações",
+      "mechanisms": [
+        {"enzyme": "FMO3", "action": "substrato", "effect": "conversão a DMSO, pode explicar odor corporal"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": 50,
+      "classification": ["off-flavor", "antioxidante_leve"],
+      "notes": "Gerado por conversão térmica de S-metil-metionina (SMM) do malte; fervura vigorosa volatiliza"
+    },
+    {
+      "id": "humulone",
+      "name": "Humulona (alfa-ácido precursor)",
+      "formula": "C21H30O5",
+      "molar_mass": 378.47,
+      "origin": ["lúpulo"],
+      "typical_concentration_mg_L": 5,
+      "metabolic_pathway": "Baixa biodisponibilidade; isomeriza a iso-humulona na fervura; metabolismo hepático de fração absorvida",
+      "primary_target_organ": "sistêmico",
+      "target_organs": ["fígado", "intestino"],
+      "physiological_effect": "Forma ativa são os iso-alfa-ácidos (iso-humulona); antibacteriano contra gram-positivos; efeito menor que iso-humulona",
+      "mechanisms": [
+        {"pathway": "membrana_bacteriana", "action": "perturbação", "effect": "antibacteriano gram-positivos"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": null,
+      "classification": ["antibacteriano", "precursor_iso_alfa_ácidos"],
+      "notes": "Isomeriza a iso-humulona durante fervura (rendimento ~35%); o produto isomerizado é o biologicamente ativo"
+    },
+    {
+      "id": "fructose",
+      "name": "Frutose",
+      "formula": "C6H12O6",
+      "molar_mass": 180.16,
+      "origin": ["mel", "adjuntos"],
+      "typical_concentration_mg_L": 5000,
+      "metabolic_pathway": "Absorção por GLUT5; metabolismo hepático via frutoquinase (bypassa fosfofrutocinase) → trioses fosfato → acetil-CoA; não estimula insulina significativamente",
+      "primary_target_organ": "fígado",
+      "target_organs": ["fígado", "tecido_adiposo"],
+      "physiological_effect": "Metabolismo exclusivamente hepático em altas doses; favorece lipogênese de novo (VLDL, triglicérides); não satura diretamente; contribui para doença hepática gordurosa não-alcoólica em excesso",
+      "mechanisms": [
+        {"enzyme": "frutoquinase", "action": "substrato", "effect": "metabolismo hepático não regulado"},
+        {"pathway": "lipogênese_de_novo", "action": "substrato", "effect": "síntese de triglicérides"}
+      ],
+      "beneficial_threshold_mg_L": null,
+      "toxic_threshold_mg_L": null,
+      "classification": ["glicêmico", "hepatotóxico_excesso"],
+      "notes": "Mel contém ~49% frutose; em cerveja de mel contribui ao perfil glicêmico; baixo índice glicêmico mas alto efeito hepático"
+    },
+    {
+      "id": "beta_glucan",
+      "name": "Beta-Glucana (β-1,3/1,4-D-glucana)",
+      "formula": null,
+      "molar_mass": null,
+      "origin": ["malte_cevada", "malte_trigo"],
+      "typical_concentration_mg_L": 1500,
+      "metabolic_pathway": "Não digerível por enzimas humanas; fermentação por microbiota colônica (Bifidobacterium, Lactobacillus) → ácidos graxos de cadeia curta (AGCC)",
+      "primary_target_organ": "microbiota_intestinal",
+      "target_organs": ["intestino", "sistema_imune", "fígado"],
+      "physiological_effect": "Fibra solúvel; reduz absorção de colesterol (forma gel viscoso); estimula imunidade via receptores Dectin-1; produção de AGCC (butirato) nutri colonócitos; modulação glicêmica pós-prandial",
+      "mechanisms": [
+        {"receptor": "Dectin-1", "action": "agonista", "effect": "ativação imune inata"},
+        {"pathway": "microbiota", "action": "prebiótico", "effect": "aumento de AGCC, especialmente butirato"},
+        {"pathway": "absorção_colesterol", "action": "inibidor_físico", "effect": "redução LDL"}
+      ],
+      "beneficial_threshold_mg_L": 500,
+      "toxic_threshold_mg_L": null,
+      "classification": ["nutricional", "prebiótico", "cardioprotetor", "imunomodulador"],
+      "notes": "Responsável pela turbidez em cervejas não-filtradas; reduzida por β-glucanase na mosturação"
+    }
+  ],
+  "ingredients": {
+    "barley_malt": {
+      "name": "Malte de Cevada",
+      "molecules": ["maltose", "glucose", "ferulic_acid", "catechin", "pyridoxine", "folate", "orthosilicic_acid", "beta_glucan", "dms"],
+      "enzymes": ["alpha_amylase", "beta_amylase", "glucanase"],
+      "starch_content_g_per_100g": 65,
+      "protein_content_percent": 12
+    },
+    "wheat_malt": {
+      "name": "Malte de Trigo",
+      "molecules": ["maltose", "glucose", "ferulic_acid", "catechin", "pyridoxine", "folate", "beta_glucan"],
+      "enzymes": ["alpha_amylase", "beta_amylase"],
+      "starch_content_g_per_100g": 70,
+      "protein_content_percent": 14
+    },
+    "hops": {
+      "name": "Lúpulo",
+      "molecules": ["humulone", "iso_alpha_acids", "xanthohumol", "myrcene", "8_prenylnaringenin"],
+      "alpha_acid_percent": 10,
+      "beta_acid_percent": 4,
+      "oil_percent": 1.5
+    },
+    "saccharomyces": {
+      "name": "Levedura Saccharomyces cerevisiae",
+      "molecules": ["ethanol", "acetaldehyde", "diacetyl", "ethyl_acetate", "isoamyl_acetate", "isoamyl_alcohol", "pyridoxine", "folate"],
+      "mu_max": 0.4,
+      "Ks_glucose": 0.5,
+      "ethanol_yield": 0.47,
+      "optimal_temp_c": 20
+    },
+    "honey": {
+      "name": "Mel",
+      "molecules": ["glucose", "fructose"],
+      "glucose_percent": 31,
+      "fructose_percent": 38,
+      "water_percent": 17
+    },
+    "artemisia": {
+      "name": "Artemísia (Mugwort)",
+      "molecules": ["thujone"],
+      "thujone_content_mg_per_g": 2,
+      "notes": "Erva medieval do gruit; regulada pela UE"
+    },
+    "yarrow": {
+      "name": "Mil-folhas (Yarrow)",
+      "molecules": [],
+      "notes": "Erva medieval do gruit; propriedades amargas similares ao lúpulo"
+    },
+    "juniper": {
+      "name": "Zimbro",
+      "molecules": ["myrcene"],
+      "notes": "Erva medieval do gruit; terpenos aromáticos"
+    }
+  },
+  "physiological_systems": {
+    "hepatic": {
+      "name": "Sistema Hepático",
+      "relevant_molecules": ["ethanol", "acetaldehyde", "fructose", "folate", "pyridoxine"],
+      "color": "#ef4444"
+    },
+    "neural": {
+      "name": "Sistema Neural",
+      "relevant_molecules": ["ethanol", "thujone", "myrcene", "pyridoxine", "folate", "diacetyl"],
+      "color": "#8b5cf6"
+    },
+    "cardiovascular": {
+      "name": "Sistema Cardiovascular",
+      "relevant_molecules": ["iso_alpha_acids", "catechin", "ferulic_acid", "folate", "pyridoxine", "xanthohumol", "ethanol"],
+      "color": "#ec4899"
+    },
+    "osseous": {
+      "name": "Sistema Ósseo",
+      "relevant_molecules": ["orthosilicic_acid", "8_prenylnaringenin", "ethanol"],
+      "color": "#f59e0b"
+    },
+    "endocrine": {
+      "name": "Sistema Endócrino",
+      "relevant_molecules": ["8_prenylnaringenin", "glucose", "maltose", "fructose"],
+      "color": "#10b981"
+    },
+    "gastrointestinal": {
+      "name": "Sistema GI / Microbiota",
+      "relevant_molecules": ["beta_glucan", "catechin", "iso_alpha_acids", "ferulic_acid"],
+      "color": "#06b6d4"
+    }
+  }
+}

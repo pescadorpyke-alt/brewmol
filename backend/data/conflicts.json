@@ -1,0 +1,27 @@
+[
+  {
+    "compound_a": "kava",
+    "compound_b": "mate",
+    "reason": "kavalactonas são depressoras do SNC; cafeína da erva-mate antagoniza o relaxamento e aumenta a carga hepática sinergicamente"
+  },
+  {
+    "compound_a": "kava",
+    "compound_b": "matcha",
+    "reason": "kavalactonas são depressoras do SNC; cafeína do matcha antagoniza o efeito GABAérgico"
+  },
+  {
+    "compound_a": "valerian",
+    "compound_b": "mate",
+    "reason": "ácido valerênico (GABA-A) antagonizado diretamente pela cafeína da erva-mate; efeito sedativo vs estimulante"
+  },
+  {
+    "compound_a": "valerian",
+    "compound_b": "matcha",
+    "reason": "valeriana (sedativa) + matcha (estimulante via cafeína) — antagonismo funcional"
+  },
+  {
+    "compound_a": "kava",
+    "compound_b": "ginkgo",
+    "reason": "interação farmacocinética: ginkgo inibe CYP3A4 que metaboliza kavalactonas, potencializando sedação e hepatotoxicidade"
+  }
+]
