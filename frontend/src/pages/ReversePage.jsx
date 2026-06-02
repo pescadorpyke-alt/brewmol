@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useCallback } from 'react'
-import { Search, Loader2, AlertCircle, RefreshCw } from 'lucide-react'
+import { Search, Loader2, AlertCircle, RefreshCw, Wand2, FlaskConical, Ban, Trophy, BarChart3 } from 'lucide-react'
 import EffectSliderPanel from '../components/EffectSliderPanel'
 import ConstraintsPanel from '../components/ConstraintsPanel'
 import RecipeResultCard from '../components/RecipeResultCard'
@@ -208,13 +208,13 @@ export default function ReversePage({ currentRecipe, onLoadRecipe }) {
       {/* ── LEFT: Inputs ── */}
       <div className="space-y-3">
         <div>
-          <h3 className="text-sm font-semibold text-amber-400 mb-0.5">Perfil Desejado</h3>
-          <p className="text-[11px] text-amber-800 mb-3">
-            Defina os eixos fisiológicos → o solver encontra as melhores combinações de ingredientes.
+          <h3 className="text-sm font-semibold text-stone-200 mb-0.5">Perfil Desejado</h3>
+          <p className="text-[11px] text-stone-500 leading-relaxed mb-3">
+            Defina os eixos fisiológicos — o solver encontra as melhores combinações de ingredientes.
           </p>
         </div>
 
-        <div className="bg-black/20 border border-amber-900/20 rounded-xl p-4">
+        <div className="bg-surface-2/30 border border-surface-line rounded-xl p-4">
           <EffectSliderPanel targets={targets} onChange={setTarget} />
         </div>
 
@@ -223,20 +223,19 @@ export default function ReversePage({ currentRecipe, onLoadRecipe }) {
         <button
           onClick={handleSolve}
           disabled={loading || activeTargets === 0}
-          className="w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-widest transition-all
-            bg-gradient-to-r from-violet-800 to-indigo-700
-            hover:from-violet-700 hover:to-indigo-600
-            disabled:opacity-40 disabled:cursor-not-allowed text-white
+          className="w-full py-3.5 rounded-xl font-semibold text-[13px] tracking-wide transition-colors duration-200 cursor-pointer
+            bg-accent text-surface-0 hover:bg-accent-soft shadow-accent
+            disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-accent
             flex items-center justify-center gap-2"
         >
           {loading
             ? <><Loader2 size={16} className="animate-spin" /> Calculando receitas…</>
-            : <><Search size={14} /> Calcular Receitas {activeTargets > 0 ? `(${activeTargets} eixo${activeTargets > 1 ? 's' : ''})` : ''}</>
+            : <><Search size={15} strokeWidth={2} /> Calcular receitas {activeTargets > 0 ? `· ${activeTargets} eixo${activeTargets > 1 ? 's' : ''}` : ''}</>
           }
         </button>
 
         {activeTargets === 0 && !loading && (
-          <p className="text-[11px] text-amber-900/60 text-center">
+          <p className="text-[11px] text-stone-600 text-center">
             Ative pelo menos um eixo fisiológico para calcular.
           </p>
         )}
@@ -246,17 +245,26 @@ export default function ReversePage({ currentRecipe, onLoadRecipe }) {
       <div>
         {/* Empty state */}
         {!results && !loading && !error && (
-          <div className="flex flex-col items-center justify-center min-h-64 text-center">
-            <div className="text-6xl mb-4 opacity-10 select-none">🔮</div>
-            <h4 className="text-amber-800 text-base font-medium mb-2">Cálculo Reverso</h4>
-            <p className="text-amber-900/50 text-xs max-w-xs leading-relaxed">
-              Configure os eixos à esquerda e clique em "Calcular Receitas".
-              O solver encontrará até 5 combinações otimizadas de ingredientes
-              que melhor atingem o perfil desejado.
+          <div className="flex flex-col items-center justify-center min-h-64 text-center px-4">
+            <div className="grid place-items-center w-14 h-14 rounded-2xl bg-surface-1 border border-surface-line mb-5">
+              <Wand2 size={22} strokeWidth={1.25} className="text-stone-600" />
+            </div>
+            <h4 className="text-stone-300 text-base font-medium mb-2">Cálculo reverso</h4>
+            <p className="text-stone-500 text-xs max-w-xs leading-relaxed">
+              Configure os eixos à esquerda e clique em "Calcular receitas".
+              O solver encontra até 5 combinações otimizadas que melhor atingem o perfil desejado.
             </p>
-            <div className="mt-6 grid grid-cols-2 gap-2 text-xs text-amber-900/30 max-w-xs">
-              {['🔬 Scipy SLSQP', '🚫 Sem conflitos', '🏆 Top 5 receitas', '📊 Perfil vs alvo'].map(s => (
-                <div key={s} className="border border-amber-900/15 rounded-lg py-2 px-2 text-center">{s}</div>
+            <div className="mt-6 grid grid-cols-2 gap-2 max-w-xs w-full">
+              {[
+                { Icon: FlaskConical, label: 'SciPy SLSQP' },
+                { Icon: Ban,          label: 'Sem conflitos' },
+                { Icon: Trophy,       label: 'Top 5 receitas' },
+                { Icon: BarChart3,    label: 'Perfil vs alvo' },
+              ].map(({ Icon, label }) => (
+                <div key={label} className="flex items-center gap-2 border border-surface-line bg-surface-1 rounded-lg py-2 px-2.5 text-left">
+                  <Icon size={13} strokeWidth={1.5} className="text-stone-600 flex-shrink-0" />
+                  <span className="text-[11px] text-stone-500">{label}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -279,30 +287,30 @@ export default function ReversePage({ currentRecipe, onLoadRecipe }) {
             {/* Header bar */}
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h4 className="text-sm font-semibold text-amber-400">
+                <h4 className="text-sm font-semibold text-stone-200">
                   {results.recipes?.length ?? 0} receitas encontradas
                 </h4>
-                <div className="flex items-center gap-2 mt-0.5">
-                  <span className="text-[10px] text-amber-800">
-                    {results.source === 'api' ? '✓ Motor backend (scipy)' : '⚡ Aproximação offline'}
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-[10px] text-stone-500">
+                    {results.source === 'api' ? 'Motor backend · SciPy' : 'Aproximação offline'}
                   </span>
                   {results.source === 'mock' && (
-                    <span className="text-[9px] bg-orange-900/20 text-orange-500 border border-orange-900/30 rounded px-1.5 py-0.5">
-                      Backend offline
+                    <span className="text-[9px] bg-yellow-950/30 text-yellow-500/90 border border-yellow-900/40 rounded px-1.5 py-0.5">
+                      backend offline
                     </span>
                   )}
                 </div>
               </div>
               <button
                 onClick={handleSolve}
-                className="flex items-center gap-1 text-[10px] text-amber-700 hover:text-amber-500 transition-colors border border-amber-900/30 rounded px-2 py-1"
+                className="flex items-center gap-1.5 text-[11px] text-stone-400 hover:text-stone-200 transition-colors duration-200 border border-surface-line hover:border-stone-600 rounded-md px-2.5 py-1.5 cursor-pointer"
               >
-                <RefreshCw size={10} /> Recalcular
+                <RefreshCw size={11} strokeWidth={1.75} /> Recalcular
               </button>
             </div>
 
             {results.recipes?.length === 0 ? (
-              <div className="text-center py-12 text-amber-900/50 text-sm">
+              <div className="text-center py-12 text-stone-500 text-sm">
                 Nenhuma receita válida encontrada. Tente ajustar as restrições.
               </div>
             ) : (

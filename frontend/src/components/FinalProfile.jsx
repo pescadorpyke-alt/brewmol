@@ -1,60 +1,52 @@
 import React, { useState } from 'react'
 import { RadarChart, PolarGrid, PolarAngleAxis, Radar, ResponsiveContainer, Tooltip } from 'recharts'
+import { Wheat, Leaf, FlaskConical, Pill, ChevronDown, ChevronRight, AlertTriangle, OctagonAlert } from 'lucide-react'
 
-const Stat = ({ label, value, unit, color = 'amber', detail }) => (
-  <div className={`bg-black/20 border border-${color}-900/30 rounded-xl p-3`}>
-    <div className={`text-${color}-400 font-mono text-xl font-bold`}>
-      {value !== undefined && value !== null ? (
-        typeof value === 'number'
-          ? value < 0.0001 ? value.toExponential(2)
-          : value < 0.1 ? value.toFixed(4)
-          : value < 10 ? value.toFixed(2)
-          : value.toFixed(1)
-          : value
-      ) : '—'}
-      <span className={`text-xs text-${color}-600 ml-1 font-normal`}>{unit}</span>
-    </div>
-    <div className="text-xs text-amber-500/60 mt-0.5">{label}</div>
-    {detail && <div className="text-xs text-amber-700 mt-1 leading-tight">{detail}</div>}
-  </div>
-)
+// Value color per stat (border stays neutral — fixes the old dynamic-class purge bug)
+const STAT_COLORS = {
+  red:    { text: 'text-red-400',     sub: 'text-red-800' },
+  green:  { text: 'text-emerald-400', sub: 'text-emerald-800' },
+  amber:  { text: 'text-amber-400',   sub: 'text-amber-800' },
+  orange: { text: 'text-orange-400',  sub: 'text-orange-800' },
+  lime:   { text: 'text-lime-400',    sub: 'text-lime-800' },
+  slate:  { text: 'text-stone-300',   sub: 'text-stone-600' },
+}
 
-const ClassBadge = ({ cls }) => {
-  const colorMap = {
-    antioxidante:        'text-green-300 bg-green-900/30',
-    hepatotóxico:        'text-red-300 bg-red-900/30',
-    'anti-inflamatório': 'text-cyan-300 bg-cyan-900/30',
-    psicoativo:          'text-purple-300 bg-purple-900/30',
-    nutricional:         'text-yellow-300 bg-yellow-900/30',
-    cardioprotetor:      'text-pink-300 bg-pink-900/30',
-    osteoprotetor:       'text-orange-300 bg-orange-900/30',
-    fitoestrogênio:      'text-fuchsia-300 bg-fuchsia-900/30',
-    neurotóxico:         'text-violet-300 bg-violet-900/30',
-    ansiolítico:         'text-indigo-300 bg-indigo-900/30',
-    neuroprotetor:       'text-blue-300 bg-blue-900/30',
-    vasodilatador:       'text-rose-300 bg-rose-900/30',
-    prebiótico:          'text-teal-300 bg-teal-900/30',
-  }
-  const baseClass = Object.keys(colorMap).find(k => cls.includes(k)) || ''
-  const style = colorMap[baseClass] || 'text-amber-300 bg-amber-900/30'
+const fmtNum = (value) =>
+  value === undefined || value === null ? '—'
+  : typeof value !== 'number' ? value
+  : value < 0.0001 ? value.toExponential(2)
+  : value < 0.1 ? value.toFixed(4)
+  : value < 10 ? value.toFixed(2)
+  : value.toFixed(1)
+
+const Stat = ({ label, value, unit, color = 'amber', detail }) => {
+  const c = STAT_COLORS[color] || STAT_COLORS.amber
   return (
-    <span className={`inline-block ${style} text-xs px-2 py-0.5 rounded font-mono mr-1 mb-1`}>{cls}</span>
+    <div className="bg-surface-1 border border-surface-line rounded-xl p-3">
+      <div className={`${c.text} font-mono text-xl font-semibold tnum`}>
+        {fmtNum(value)}
+        <span className={`text-xs ${c.sub} ml-1 font-normal`}>{unit}</span>
+      </div>
+      <div className="text-xs text-stone-500 mt-0.5">{label}</div>
+      {detail && <div className="text-[11px] text-stone-600 mt-1 leading-tight">{detail}</div>}
+    </div>
   )
 }
 
 // Single bioactive row with threshold indicator
 const BioRow = ({ label, val, unit, ok, warn }) => {
   const missing = val === undefined || val === null || val === 0
-  const statusColor = missing ? 'text-amber-800' : warn ? 'text-red-400' : ok ? 'text-green-400' : 'text-amber-400'
-  const bg = missing ? '' : warn ? 'bg-red-900/15' : ok ? 'bg-green-900/10' : 'bg-amber-900/10'
+  const statusColor = missing ? 'text-stone-600' : warn ? 'text-red-400' : ok ? 'text-emerald-400' : 'text-amber-400'
+  const bg = missing ? '' : warn ? 'bg-red-950/20' : ok ? 'bg-emerald-950/15' : 'bg-surface-3/40'
   return (
     <div className={`flex justify-between items-center p-2 rounded-lg ${bg}`}>
-      <span className="text-amber-400/70 text-xs">{label}</span>
-      <span className={`font-mono font-semibold text-xs ${statusColor}`}>
-        {missing ? <span className="text-amber-900">—</span> : (
+      <span className="text-stone-400 text-xs">{label}</span>
+      <span className={`font-mono font-semibold tnum text-xs ${statusColor}`}>
+        {missing ? <span className="text-stone-600">—</span> : (
           <>
             {val < 0.001 ? val.toExponential(2) : val < 0.1 ? val.toFixed(4) : val.toFixed(3)}
-            <span className="text-xs text-amber-700 ml-1">{unit}</span>
+            <span className="text-xs text-stone-600 ml-1">{unit}</span>
           </>
         )}
       </span>
@@ -64,7 +56,7 @@ const BioRow = ({ label, val, unit, ok, warn }) => {
 
 const BIOACTIVE_SECTIONS = [
   {
-    label: '🌿 Lúpulo & Malte',
+    label: 'Lúpulo & Malte', Icon: Wheat,
     rows: [
       { label: 'Iso-α-ácidos',    key: 'iso_alpha_acids_mg_L',  unit: 'mg/L', ok: v => v > 10 },
       { label: 'Xanthumol',       key: 'xanthohumol_mg_L',       unit: 'mg/L', ok: v => v > 0.05 },
@@ -75,7 +67,7 @@ const BIOACTIVE_SECTIONS = [
     ]
   },
   {
-    label: '🌼 Ervas & Adjuntos',
+    label: 'Ervas & Adjuntos', Icon: Leaf,
     rows: [
       { label: 'Linalool',        key: 'linalool_mg_L',           unit: 'mg/L', ok: v => v > 0.2 },
       { label: 'Apigenina',       key: 'apigenin_mg_L',           unit: 'mg/L', ok: v => v > 0.5 },
@@ -89,7 +81,7 @@ const BIOACTIVE_SECTIONS = [
     ]
   },
   {
-    label: '🧪 Risco & Toxicidade',
+    label: 'Risco & Toxicidade', Icon: FlaskConical,
     rows: [
       { label: 'Thujone',          key: 'thujone_mg_L',          unit: 'mg/L', ok: v => v < 0.5, warn: v => v > 0.5 },
       { label: 'Acetaldeído',      key: 'acetaldehyde_mg_L',     unit: 'mg/L', ok: v => v < 5,   warn: v => v > 5 },
@@ -98,7 +90,7 @@ const BIOACTIVE_SECTIONS = [
     ]
   },
   {
-    label: '🍊 Vitaminas & Minerais',
+    label: 'Vitaminas & Minerais', Icon: Pill,
     rows: [
       { label: 'Vitamina B6',  key: 'vitamin_b6_mg_L', unit: 'mg/L', ok: v => v > 0.2 },
       { label: 'Folato',       key: 'folate_mg_L',      unit: 'mg/L', ok: v => v > 0.02 },
@@ -107,76 +99,47 @@ const BIOACTIVE_SECTIONS = [
   },
 ]
 
+const SectionLabel = ({ children }) => (
+  <h4 className="text-[11px] text-stone-500 uppercase tracking-[0.14em] mb-2">{children}</h4>
+)
+
 export default function FinalProfile({ profile, mashEfficiency }) {
   const [expandedSection, setExpandedSection] = useState(null)
 
   if (!profile) return null
 
-  // Enhanced radar data using new molecules
   const radarData = [
-    {
-      subject: 'Antioxidantes',
-      A: Math.min(100,
-        ((profile.catechin_mg_L || 0) / 50
-         + (profile.ferulic_acid_mg_L || 0) / 5
-         + (profile.xanthohumol_mg_L || 0) / 0.5
-         + (profile.melanoidins_mg_L || 0) / 100
-         + (profile.vitamin_c_mg_L || 0) / 20
-         + (profile.anthocyanins_mg_L || 0) / 20) * 15
-      )
-    },
-    {
-      subject: 'Ansiolítico',
-      A: Math.min(100,
-        ((profile.linalool_mg_L || 0) / 0.5
-         + (profile.apigenin_mg_L || 0) / 1.0
-         + (profile.myrcene_mg_L || 0) / 0.3) * 33
-      )
-    },
-    {
-      subject: 'Cardio',
-      A: Math.min(100,
-        ((profile.iso_alpha_acids_mg_L || 0) / 60
-         + (profile.catechin_mg_L || 0) / 50
-         + (profile.hesperidin_mg_L || 0) / 5
-         + (profile.anthocyanins_mg_L || 0) / 20) * 25
-      )
-    },
-    {
-      subject: 'Ossos',
-      A: Math.min(100,
-        ((profile.silicon_mg_L || 0) / 30
-         + (profile.vitamin_c_mg_L || 0) / 20) * 50
-      )
-    },
-    {
-      subject: 'GI / Microbiota',
-      A: Math.min(100,
-        ((profile.beta_glucan_mg_L || 0) / 300
-         + (profile.melanoidins_mg_L || 0) / 80) * 50
-      )
-    },
-    {
-      subject: 'Baixo Risco',
-      A: Math.max(0, 100
+    { subject: 'Antioxidantes', A: Math.min(100,
+        ((profile.catechin_mg_L || 0) / 50 + (profile.ferulic_acid_mg_L || 0) / 5
+         + (profile.xanthohumol_mg_L || 0) / 0.5 + (profile.melanoidins_mg_L || 0) / 100
+         + (profile.vitamin_c_mg_L || 0) / 20 + (profile.anthocyanins_mg_L || 0) / 20) * 15) },
+    { subject: 'Ansiolítico', A: Math.min(100,
+        ((profile.linalool_mg_L || 0) / 0.5 + (profile.apigenin_mg_L || 0) / 1.0
+         + (profile.myrcene_mg_L || 0) / 0.3) * 33) },
+    { subject: 'Cardio', A: Math.min(100,
+        ((profile.iso_alpha_acids_mg_L || 0) / 60 + (profile.catechin_mg_L || 0) / 50
+         + (profile.hesperidin_mg_L || 0) / 5 + (profile.anthocyanins_mg_L || 0) / 20) * 25) },
+    { subject: 'Ossos', A: Math.min(100,
+        ((profile.silicon_mg_L || 0) / 30 + (profile.vitamin_c_mg_L || 0) / 20) * 50) },
+    { subject: 'GI / Microbiota', A: Math.min(100,
+        ((profile.beta_glucan_mg_L || 0) / 300 + (profile.melanoidins_mg_L || 0) / 80) * 50) },
+    { subject: 'Baixo Risco', A: Math.max(0, 100
         - Math.min(50, (profile.ethanol_g_L || 0) / 50 * 50)
         - Math.min(30, (profile.acetaldehyde_mg_L || 0) / 5 * 30)
-        - Math.min(20, (profile.thujone_mg_L || 0) / 0.5 * 20)
-      )
-    },
+        - Math.min(20, (profile.thujone_mg_L || 0) / 0.5 * 20)) },
   ]
 
-  // Warnings
+  // Warnings: { high, text }
   const warnings = []
-  if ((profile.thujone_mg_L || 0) > 0.5)              warnings.push('⛔ Thujone acima do limite UE (0.5 mg/L) — presença de artemísia/losna')
-  if ((profile.acetaldehyde_mg_L || 0) > 5)           warnings.push('⚠️ Acetaldeído elevado — fermentação incompleta ou temperatura alta')
-  if ((profile.diacetyl_mg_L || 0) > 0.15)            warnings.push('⚠️ Diacetil acima do threshold sensorial (0.15 mg/L)')
-  if ((profile.ethanol_abv || 0) > 8)                 warnings.push('⚠️ ABV alto — maior carga hepática e maior produção de acetaldeído')
-  if ((profile['8_prenylnaringenin_mg_L'] || 0) > 0.05) warnings.push('⚠️ 8-PN elevado — atividade estrogênica potencial em indivíduos sensíveis')
-  if ((profile.isoamyl_alcohol_mg_L || 0) > 200)      warnings.push('⚠️ Álcool isoamílico elevado — fermentação quente ou excesso de leucina')
+  if ((profile.thujone_mg_L || 0) > 0.5)                warnings.push({ high: true,  text: 'Thujone acima do limite UE (0.5 mg/L) — presença de artemísia/losna' })
+  if ((profile.acetaldehyde_mg_L || 0) > 5)             warnings.push({ high: false, text: 'Acetaldeído elevado — fermentação incompleta ou temperatura alta' })
+  if ((profile.diacetyl_mg_L || 0) > 0.15)              warnings.push({ high: false, text: 'Diacetil acima do threshold sensorial (0.15 mg/L)' })
+  if ((profile.ethanol_abv || 0) > 8)                   warnings.push({ high: false, text: 'ABV alto — maior carga hepática e maior produção de acetaldeído' })
+  if ((profile['8_prenylnaringenin_mg_L'] || 0) > 0.05) warnings.push({ high: false, text: '8-PN elevado — atividade estrogênica potencial em indivíduos sensíveis' })
+  if ((profile.isoamyl_alcohol_mg_L || 0) > 200)        warnings.push({ high: false, text: 'Álcool isoamílico elevado — fermentação quente ou excesso de leucina' })
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Key metrics */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         <Stat label="ABV" value={profile.ethanol_abv} unit="%" color="red"
@@ -195,12 +158,12 @@ export default function FinalProfile({ profile, mashEfficiency }) {
 
       {/* Radar */}
       <div>
-        <h4 className="text-xs text-amber-500/60 uppercase tracking-wider mb-2">Perfil de Saúde</h4>
+        <SectionLabel>Perfil de Saúde</SectionLabel>
         <ResponsiveContainer width="100%" height={220}>
           <RadarChart data={radarData}>
-            <PolarGrid stroke="#3d2b12" />
-            <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10, fill: '#d6b896' }} />
-            <Radar name="Cerveja" dataKey="A" stroke="#d97706" fill="#d97706" fillOpacity={0.2} strokeWidth={2} />
+            <PolarGrid stroke="#23232a" />
+            <PolarAngleAxis dataKey="subject" tick={{ fontSize: 10, fill: '#8a857d' }} />
+            <Radar name="Cerveja" dataKey="A" stroke="#f59e0b" fill="#f59e0b" fillOpacity={0.16} strokeWidth={2} />
             <Tooltip formatter={(v) => [`${v.toFixed(0)}%`, 'Score']} />
           </RadarChart>
         </ResponsiveContainer>
@@ -208,26 +171,31 @@ export default function FinalProfile({ profile, mashEfficiency }) {
 
       {/* Bioactive concentrations — accordion sections */}
       <div>
-        <h4 className="text-xs text-amber-500/60 uppercase tracking-wider mb-2">Concentrações Moleculares</h4>
+        <SectionLabel>Concentrações Moleculares</SectionLabel>
         <div className="space-y-2">
           {BIOACTIVE_SECTIONS.map((section, si) => {
             const isOpen = expandedSection === si
-            // check if any row has data
+            const { Icon } = section
             const hasData = section.rows.some(r => profile[r.key] !== undefined && profile[r.key] !== null && profile[r.key] !== 0)
             return (
-              <div key={si} className="border border-amber-900/30 rounded-xl overflow-hidden">
+              <div key={si} className="border border-surface-line rounded-xl overflow-hidden bg-surface-1">
                 <button
                   onClick={() => setExpandedSection(isOpen ? null : si)}
-                  className="w-full flex items-center justify-between px-3 py-2 bg-black/20 hover:bg-amber-900/10 transition-colors text-left"
+                  className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-surface-2 transition-colors duration-200 text-left cursor-pointer"
                 >
-                  <span className="text-xs font-medium text-amber-400/80">{section.label}</span>
+                  <span className="flex items-center gap-2 text-xs font-medium text-stone-300">
+                    <Icon size={13} strokeWidth={1.75} className="text-stone-500" />
+                    {section.label}
+                  </span>
                   <div className="flex items-center gap-2">
-                    {!hasData && <span className="text-xs text-amber-900">sem dados</span>}
-                    <span className="text-amber-700">{isOpen ? '▲' : '▼'}</span>
+                    {!hasData && <span className="text-[10px] text-stone-600">sem dados</span>}
+                    {isOpen
+                      ? <ChevronDown size={13} className="text-stone-600" />
+                      : <ChevronRight size={13} className="text-stone-600" />}
                   </div>
                 </button>
                 {isOpen && (
-                  <div className="grid grid-cols-2 gap-1 p-2 bg-black/10">
+                  <div className="grid grid-cols-2 gap-1 p-2 border-t border-surface-line/60">
                     {section.rows.map(({ label, key, unit, ok, warn }) => {
                       const v = profile[key]
                       return (
@@ -251,23 +219,24 @@ export default function FinalProfile({ profile, mashEfficiency }) {
 
       {/* Mash efficiency */}
       {mashEfficiency !== undefined && (
-        <div className="flex justify-between items-center bg-amber-900/10 rounded-lg px-3 py-2 text-xs">
-          <span className="text-amber-500/60">Eficiência de mosturação</span>
-          <span className="text-amber-400 font-mono font-semibold">{mashEfficiency}%</span>
+        <div className="flex justify-between items-center bg-surface-1 border border-surface-line rounded-lg px-3 py-2 text-xs">
+          <span className="text-stone-500">Eficiência de mosturação</span>
+          <span className="text-amber-400 font-mono font-semibold tnum">{mashEfficiency}%</span>
         </div>
       )}
 
       {/* Warnings */}
       {warnings.length > 0 && (
-        <div className="space-y-1">
-          <h4 className="text-xs text-amber-500/60 uppercase tracking-wider mb-1">Alertas</h4>
+        <div className="space-y-1.5">
+          <SectionLabel>Alertas</SectionLabel>
           {warnings.map((w, i) => {
-            const isHigh = w.startsWith('⛔')
+            const Icon = w.high ? OctagonAlert : AlertTriangle
             return (
-              <div key={i} className={`text-xs rounded-lg px-3 py-2 border ${isHigh
-                ? 'text-red-400 bg-red-900/15 border-red-900/40'
-                : 'text-yellow-400 bg-yellow-900/10 border-yellow-900/30'}`}>
-                {w}
+              <div key={i} className={`flex items-start gap-2 text-xs rounded-lg px-3 py-2 border ${w.high
+                ? 'text-red-300/90 bg-red-950/20 border-red-900/40'
+                : 'text-yellow-300/90 bg-yellow-950/15 border-yellow-900/30'}`}>
+                <Icon size={13} strokeWidth={1.75} className={`flex-shrink-0 mt-px ${w.high ? 'text-red-500' : 'text-yellow-500'}`} />
+                <span>{w.text}</span>
               </div>
             )
           })}

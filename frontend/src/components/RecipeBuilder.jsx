@@ -1,35 +1,43 @@
 import React, { useState } from 'react'
-import { Wheat, FlaskConical, Leaf, Clock, Thermometer, Droplets, ChevronDown, ChevronRight, Plus, X, Brain, Moon, Shield, Zap, Heart } from 'lucide-react'
+import { Wheat, FlaskConical, Leaf, Clock, Thermometer, Droplets, ChevronDown, ChevronRight, Plus, X, Brain, Moon, Shield, Zap, Heart, Check, ShieldAlert, AlertTriangle, HelpCircle } from 'lucide-react'
 import Tooltip, { TooltipLabel } from './Tooltip'
 import { PROCESS_TOOLTIPS, INGREDIENT_TOOLTIPS } from '../data/tooltips'
 import INGREDIENTS_DB from '../data/ingredientsDb'
+
+// Per-section accent (applied to the icon only — keeps identity without rainbow surfaces)
+const SECTION_ACCENTS = {
+  amber: '#f59e0b', orange: '#fb923c', green: '#4ade80', lime: '#a3e635',
+  yellow: '#facc15', purple: '#c084fc', violet: '#a78bfa', indigo: '#818cf8',
+  cyan: '#22d3ee', rose: '#fb7185', red: '#f87171',
+}
 
 // ── Sub-components ───────────────────────────────────────────────────────────
 
 const Section = ({ icon: Icon, title, children, color = 'amber', defaultOpen = true }) => {
   const [open, setOpen] = useState(defaultOpen)
+  const accent = SECTION_ACCENTS[color] || '#f59e0b'
   return (
-    <div className={`border border-${color}-900/40 rounded-xl overflow-hidden bg-black/20`}>
+    <div className="border border-surface-line rounded-xl overflow-hidden bg-surface-1">
       <button
         onClick={() => setOpen(o => !o)}
-        className={`w-full flex items-center justify-between px-4 py-3 hover:bg-${color}-900/10 transition-colors`}
+        className="w-full flex items-center justify-between px-4 py-3 hover:bg-surface-2 transition-colors duration-200 cursor-pointer"
       >
-        <div className="flex items-center gap-2">
-          <Icon size={14} className={`text-${color}-400`} />
-          <span className={`text-${color}-300 font-semibold text-xs uppercase tracking-wider`}>{title}</span>
+        <div className="flex items-center gap-2.5">
+          <Icon size={14} strokeWidth={1.75} style={{ color: accent }} />
+          <span className="text-stone-300 font-semibold text-[11px] uppercase tracking-[0.14em]">{title}</span>
         </div>
-        {open ? <ChevronDown size={12} className="text-amber-700" /> : <ChevronRight size={12} className="text-amber-700" />}
+        {open ? <ChevronDown size={13} className="text-stone-600" /> : <ChevronRight size={13} className="text-stone-600" />}
       </button>
-      {open && <div className="px-4 pb-4 pt-1">{children}</div>}
+      {open && <div className="px-4 pb-4 pt-3 border-t border-surface-line/60">{children}</div>}
     </div>
   )
 }
 
 const Slider = ({ label, value, min, max, step, unit, onChange, tooltipData }) => (
   <div className="mb-4">
-    <div className="flex justify-between items-center mb-1">
-      <TooltipLabel label={label} tooltipData={tooltipData} className="text-xs text-amber-200/70" />
-      <span className="text-amber-400 font-mono text-sm font-semibold">{value}{unit}</span>
+    <div className="flex justify-between items-center mb-1.5">
+      <TooltipLabel label={label} tooltipData={tooltipData} className="text-xs text-stone-400" />
+      <span className="text-stone-200 font-mono text-sm font-medium tnum">{value}{unit}</span>
     </div>
     <input
       type="range" min={min} max={max} step={step} value={value}
@@ -42,27 +50,34 @@ const Slider = ({ label, value, min, max, step, unit, onChange, tooltipData }) =
 // ── Ingredient Tile ──────────────────────────────────────────────────────────
 function IngredientTile({ item, selected, onToggle, amount, onAmountChange }) {
   const tip = INGREDIENT_TOOLTIPS[item.tooltip_key]
-  const riskIcon = item.risk === 'very_high' ? '⛔'
-    : item.risk === 'high'     ? '⚠️'
-    : item.risk === 'moderate' ? '⚠️'
-    : item.risk === 'safe'     ? '✅' : '❓'
-  const borderColor = item.risk === 'very_high' ? 'border-red-700 bg-red-950/20'
-    : item.risk === 'high'     ? 'border-orange-800 bg-orange-950/20'
-    : item.risk === 'moderate' ? 'border-yellow-800 bg-yellow-950/20'
-    : selected                 ? 'border-green-700 bg-green-900/20'
-    : 'border-amber-900/30 bg-black/10 hover:border-amber-700/50'
+  // Functional status icon (Lucide, not emoji)
+  const RiskIcon = item.risk === 'very_high' || item.risk === 'high' ? ShieldAlert
+    : item.risk === 'moderate' ? AlertTriangle
+    : item.risk === 'safe'     ? null
+    : HelpCircle
+  const riskColor = item.risk === 'very_high' ? 'text-red-400'
+    : item.risk === 'high'     ? 'text-orange-400'
+    : item.risk === 'moderate' ? 'text-yellow-400'
+    : 'text-stone-500'
+
+  // Risk-driven framing takes priority; otherwise neutral, with accent when selected
+  const frame = item.risk === 'very_high' ? 'border-red-900/60 bg-red-950/20'
+    : item.risk === 'high'     ? 'border-orange-900/50 bg-orange-950/15'
+    : item.risk === 'moderate' ? 'border-yellow-900/40 bg-yellow-950/10'
+    : selected                 ? 'border-accent/40 bg-accent/[0.06]'
+    : 'border-surface-line bg-surface-2/40 hover:border-stone-600'
 
   return (
-    <div className={`rounded-lg border transition-all ${borderColor} ${selected ? 'ring-1 ring-green-700/50' : ''}`}>
+    <div className={`rounded-lg border transition-colors duration-200 ${frame}`}>
       <div
-        className="flex items-center gap-2 px-3 py-2 cursor-pointer"
+        className="flex items-center gap-2.5 px-3 py-2 cursor-pointer"
         onClick={() => onToggle(item.id)}
       >
-        <span className="text-sm flex-shrink-0">{item.emoji}</span>
+        <span className="text-sm flex-shrink-0 opacity-90 grayscale-[0.15]">{item.emoji}</span>
         <div className="flex-1 min-w-0">
-          <div className="text-xs font-medium text-amber-200 truncate">{item.name}</div>
+          <div className="text-xs font-medium text-stone-200 truncate">{item.name}</div>
           {item.key_bioactive && (
-            <div className="text-[10px] text-amber-700 truncate">{item.key_bioactive}</div>
+            <div className="text-[10px] text-stone-500 truncate">{item.key_bioactive}</div>
           )}
         </div>
         <div className="flex items-center gap-1.5 flex-shrink-0">
@@ -71,15 +86,15 @@ function IngredientTile({ item, selected, onToggle, amount, onAmountChange }) {
               <span />
             </Tooltip>
           )}
-          {!tip && (
-            <span className="text-[10px]" title={item.risk}>{riskIcon}</span>
+          {!tip && RiskIcon && (
+            <RiskIcon size={12} strokeWidth={1.75} className={riskColor} aria-label={`risco ${item.risk}`} />
           )}
           <div
-            className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 transition-all ${
-              selected ? 'bg-green-600 border-green-500' : 'border-amber-800 hover:border-amber-600'
+            className={`w-4 h-4 rounded border flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+              selected ? 'bg-accent border-accent' : 'border-stone-600 hover:border-stone-500'
             }`}
           >
-            {selected && <span className="text-white text-[9px] font-bold">✓</span>}
+            {selected && <Check size={11} strokeWidth={3} className="text-surface-0" />}
           </div>
         </div>
       </div>
@@ -87,7 +102,7 @@ function IngredientTile({ item, selected, onToggle, amount, onAmountChange }) {
       {/* Amount input when selected */}
       {selected && onAmountChange && (
         <div className="flex items-center gap-2 px-3 pb-2">
-          <span className="text-[10px] text-amber-700 flex-shrink-0">Quantidade:</span>
+          <span className="text-[10px] text-stone-500 flex-shrink-0">Quantidade</span>
           <input
             type="number"
             value={amount || ''}
@@ -95,9 +110,9 @@ function IngredientTile({ item, selected, onToggle, amount, onAmountChange }) {
             step={item.category === 'malt' ? 0.1 : item.category === 'adjunct' ? 5 : 1}
             onChange={e => onAmountChange(item.id, parseFloat(e.target.value) || 0)}
             onClick={e => e.stopPropagation()}
-            className="w-20 bg-black/30 border border-amber-900/40 rounded px-2 py-0.5 text-xs text-amber-300 font-mono text-center"
+            className="w-20 bg-surface-0 border border-surface-line rounded px-2 py-0.5 text-xs text-stone-200 font-mono tnum text-center focus:border-accent/50 outline-none"
           />
-          <span className="text-[10px] text-amber-700">
+          <span className="text-[10px] text-stone-500">
             {item.category === 'malt' ? 'kg' : item.category === 'adjunct' ? 'g/L' : 'g'}
           </span>
         </div>
@@ -271,7 +286,7 @@ export default function RecipeBuilder({ recipe, onChange, onSimulate, loading })
           ))}
         </div>
         {totalGrain > 0 && (
-          <div className="text-xs text-amber-600 text-right">Total grist: <strong className="text-amber-400 font-mono">{totalGrain.toFixed(1)} kg</strong></div>
+          <div className="text-xs text-stone-500 text-right">Total grist: <strong className="text-stone-200 font-mono tnum font-medium">{totalGrain.toFixed(1)} kg</strong></div>
         )}
         <div className="mt-3">
           <Slider label="Volume de água" value={recipe.water_L} min={10} max={40} step={1} unit=" L"
@@ -543,16 +558,22 @@ export default function RecipeBuilder({ recipe, onChange, onSimulate, loading })
       {/* ── SIMULATE ── */}
       <button
         onClick={onSimulate} disabled={loading}
-        className="w-full py-4 rounded-xl font-bold text-sm uppercase tracking-widest transition-all
-          bg-gradient-to-r from-amber-700 to-amber-500 hover:from-amber-600 hover:to-amber-400
-          disabled:opacity-40 disabled:cursor-not-allowed text-white glow-amber"
+        className="w-full py-3.5 rounded-xl font-semibold text-[13px] tracking-wide transition-colors duration-200 cursor-pointer
+          bg-accent text-surface-0 hover:bg-accent-soft shadow-accent
+          disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-accent
+          flex items-center justify-center gap-2"
       >
         {loading ? (
-          <span className="flex items-center justify-center gap-2">
-            <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+          <>
+            <span className="w-4 h-4 border-2 border-surface-0/30 border-t-surface-0 rounded-full animate-spin" />
             Simulando reações moleculares…
-          </span>
-        ) : '⚗️ Simular Composição Molecular'}
+          </>
+        ) : (
+          <>
+            <FlaskConical size={15} strokeWidth={2} />
+            Simular composição molecular
+          </>
+        )}
       </button>
     </div>
   )

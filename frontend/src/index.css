@@ -3,50 +3,91 @@
 @tailwind utilities;
 
 :root {
-  --brew-amber: #d97706;
-  --brew-dark: #1c1008;
+  --surface-0: #0c0c0e;
+  --surface-1: #131316;
+  --surface-2: #1a1a1f;
+  --surface-3: #23232a;
+  --line: #2a2a31;
+  --accent: #f59e0b;
+  --text: #e7e5e4;
+  --text-dim: #a8a29e;
+  --text-faint: #6b6862;
+}
+
+* {
+  border-color: var(--line);
 }
 
 body {
-  font-family: 'Inter', sans-serif;
-  background-color: #0f0a04;
-  color: #f5e6c8;
+  font-family: 'Geist', 'Inter', system-ui, sans-serif;
+  background-color: var(--surface-0);
+  color: var(--text);
   min-height: 100vh;
+  font-feature-settings: 'ss01', 'cv01';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle dot-grid texture on the app background — reads as "lab paper" */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.018) 1px, transparent 0);
+  background-size: 22px 22px;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .font-mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-feature-settings: 'zero', 'ss01';
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-track { background: #1c1008; }
-::-webkit-scrollbar-thumb { background: #78350f; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #d97706; }
+/* Tabular numerals for all data readouts */
+.tnum { font-variant-numeric: tabular-nums; }
 
-/* Recharts override for dark theme */
-.recharts-text { fill: #d6b896 !important; }
-.recharts-cartesian-axis-line { stroke: #3d2b12 !important; }
+/* ── Scrollbar — neutral, thin ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #2a2a31; border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #3a3a42; background-clip: padding-box; }
+
+/* ── Recharts — neutral grid, no amber default ───────────────────────────── */
+.recharts-text { fill: #8a857d !important; font-size: 11px; }
+.recharts-cartesian-axis-line { stroke: #2a2a31 !important; }
 .recharts-cartesian-grid-horizontal line,
-.recharts-cartesian-grid-vertical line { stroke: #2a1a08 !important; }
+.recharts-cartesian-grid-vertical line { stroke: #1c1c20 !important; }
+.recharts-polar-grid-concentric-polygon { stroke: #23232a !important; }
+.recharts-polar-angle-axis-tick-value { fill: #8a857d !important; }
 .recharts-tooltip-wrapper { z-index: 50; }
-
-/* Glow effects */
-.glow-amber {
-  box-shadow: 0 0 20px rgba(217, 119, 6, 0.2);
+.recharts-default-tooltip {
+  background: #16161a !important;
+  border: 1px solid #2a2a31 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px -8px rgba(0,0,0,0.7) !important;
 }
-.glow-red { box-shadow: 0 0 15px rgba(239, 68, 68, 0.15); }
-.glow-purple { box-shadow: 0 0 15px rgba(139, 92, 246, 0.15); }
-.glow-pink { box-shadow: 0 0 15px rgba(236, 72, 153, 0.15); }
-.glow-green { box-shadow: 0 0 15px rgba(16, 185, 129, 0.15); }
+
+/* ── Elevation utilities (replace old neon glows) ────────────────────────── */
+.elev-1 { box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.02); }
+.elev-2 { box-shadow: 0 6px 20px -8px rgba(0,0,0,0.65), inset 0 0 0 1px rgba(255,255,255,0.03); }
+
+/* Legacy glow-* classes neutralized to subtle elevation so existing markup
+   no longer emits neon halos. */
+.glow-amber  { box-shadow: 0 2px 14px -4px rgba(245,158,11,0.22); }
+.glow-red    { box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.02); }
+.glow-purple { box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.02); }
+.glow-pink   { box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.02); }
+.glow-green  { box-shadow: 0 1px 2px rgba(0,0,0,0.4), inset 0 0 0 1px rgba(255,255,255,0.02); }
 
 /* Molecule badge */
 .mol-badge {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.65rem;
   padding: 1px 6px;
-  border-radius: 3px;
-  letter-spacing: 0.05em;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Timeline connector */
@@ -55,47 +96,71 @@ body {
   position: absolute;
   left: 50%;
   top: 100%;
-  width: 2px;
+  width: 1px;
   height: 24px;
-  background: linear-gradient(to bottom, #d97706, transparent);
+  background: linear-gradient(to bottom, #3a3a42, transparent);
   transform: translateX(-50%);
 }
 
-/* Input range custom */
+/* ── Range input — refined, neutral track + accent thumb ─────────────────── */
 input[type=range] {
   -webkit-appearance: none;
-  height: 4px;
+  appearance: none;
+  height: 3px;
   border-radius: 2px;
-  background: #3d2b12;
+  background: #2a2a31;
   outline: none;
 }
 input[type=range]::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 16px;
-  height: 16px;
+  appearance: none;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #d97706;
+  background: #e7e5e4;
   cursor: pointer;
-  box-shadow: 0 0 6px rgba(217, 119, 6, 0.4);
+  border: 3px solid var(--surface-2);
+  box-shadow: 0 0 0 1px #3a3a42;
+  transition: background 0.15s ease;
+}
+input[type=range]::-webkit-slider-thumb:hover { background: var(--accent); }
+input[type=range]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #e7e5e4; cursor: pointer; border: 3px solid var(--surface-2);
 }
 
-/* Animated progress bar */
+/* Focus ring — visible, neutral-accent */
+:focus-visible {
+  outline: 2px solid rgba(245,158,11,0.6);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Shimmer skeleton — neutral ──────────────────────────────────────────── */
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
 }
 .shimmer {
-  background: linear-gradient(90deg, #3d2b12 25%, #78350f 50%, #3d2b12 75%);
+  background: linear-gradient(90deg, #1a1a1f 25%, #23232a 50%, #1a1a1f 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
 
-/* Classification color pills */
-.pill-antioxidante { background: #14532d; color: #86efac; }
-.pill-hepatotóxico { background: #450a0a; color: #fca5a5; }
-.pill-neurotóxico { background: #2e1065; color: #c4b5fd; }
-.pill-cardioprotetor { background: #500724; color: #fbcfe8; }
-.pill-nutricional { background: #1c1917; color: #d6d3d1; }
-.pill-psicoativo { background: #1e1b4b; color: #a5b4fc; }
-.pill-osteoprotetor { background: #451a03; color: #fed7aa; }
-.pill-fitoestrogênio { background: #4a044e; color: #f5d0fe; }
+/* Classification color pills — slightly desaturated for cohesion */
+.pill-antioxidante   { background: #14321f; color: #86efac; }
+.pill-hepatotóxico   { background: #3a1212; color: #fca5a5; }
+.pill-neurotóxico    { background: #241646; color: #c4b5fd; }
+.pill-cardioprotetor { background: #3a0a24; color: #fbcfe8; }
+.pill-nutricional    { background: #1c1c20; color: #d6d3d1; }
+.pill-psicoativo     { background: #181838; color: #a5b4fc; }
+.pill-osteoprotetor  { background: #331504; color: #fed7aa; }
+.pill-fitoestrogênio { background: #34063a; color: #f5d0fe; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

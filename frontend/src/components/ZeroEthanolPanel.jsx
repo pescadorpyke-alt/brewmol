@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Zap, ChevronDown, ChevronRight, AlertTriangle } from 'lucide-react'
 import {
   RadarChart, PolarGrid, PolarAngleAxis, Radar,
   ResponsiveContainer, Tooltip as RechartsTooltip, Legend,
@@ -134,27 +135,27 @@ const SRSGauge = ({ srs, ethanolSrs }) => {
   const eqPct = Math.round((srs / ethanolSrs) * 100)
   const color = srs >= 60 ? '#22c55e' : srs >= 35 ? '#eab308' : '#94a3b8'
   return (
-    <div className="bg-black/30 rounded-2xl p-4 border border-amber-900/30 text-center">
-      <div className="text-xs text-amber-600 uppercase tracking-wider mb-1">Social Relaxation Score</div>
+    <div className="bg-surface-2/40 rounded-2xl p-4 border border-surface-line text-center">
+      <div className="text-xs text-stone-500 uppercase tracking-wider mb-1">Social Relaxation Score</div>
       <div className="font-mono text-5xl font-black mb-1" style={{ color }}>{srs}</div>
-      <div className="text-xs text-amber-700 mb-3">/ 100</div>
+      <div className="text-xs text-stone-500 mb-3">/ 100</div>
       {/* SRS bar */}
-      <div className="relative h-3 bg-black/40 rounded-full overflow-hidden mb-2">
+      <div className="relative h-3 bg-surface-2 rounded-full overflow-hidden mb-2">
         <div className="h-full rounded-full transition-all duration-700"
           style={{ width: `${srs}%`, background: `linear-gradient(90deg, ${color}66, ${color})` }} />
         {/* Ethanol baseline marker */}
         <div className="absolute top-0 bottom-0 w-0.5 bg-red-500/60"
           style={{ left: `${ethanolSrs}%` }} />
       </div>
-      <div className="flex justify-between text-[10px] text-amber-800 mb-3">
+      <div className="flex justify-between text-[10px] text-stone-500 mb-3">
         <span>0 — Nenhum</span>
         <span className="text-red-600/60">▲ Etanol 5%</span>
         <span>100 — Máximo</span>
       </div>
-      <div className={`text-sm font-semibold ${eqPct >= 80 ? 'text-green-400' : eqPct >= 50 ? 'text-yellow-400' : 'text-amber-600'}`}>
+      <div className={`text-sm font-semibold ${eqPct >= 80 ? 'text-green-400' : eqPct >= 50 ? 'text-yellow-400' : 'text-stone-500'}`}>
         Equivalência funcional ao etanol: <span className="font-mono text-lg">{eqPct}%</span>
       </div>
-      <div className="text-[10px] text-amber-800 mt-1">
+      <div className="text-[10px] text-stone-500 mt-1">
         Etanol 5% → SRS {ethanolSrs} | Sua receita → SRS {srs}
       </div>
     </div>
@@ -192,20 +193,20 @@ export default function ZeroEthanolPanel({ profile }) {
       <SRSGauge srs={srs} ethanolSrs={ETHANOL_BASELINE_SRS} />
 
       {/* ── Radar comparison ── */}
-      <div className="bg-black/20 rounded-xl border border-amber-900/30 p-3">
-        <div className="text-xs text-amber-600 uppercase tracking-wider mb-1 text-center">
+      <div className="bg-surface-1 rounded-xl border border-surface-line p-3">
+        <div className="text-xs text-stone-500 uppercase tracking-wider mb-1 text-center">
           Perfil Neuroquímico — Sua Receita vs Etanol 5%
         </div>
         <ResponsiveContainer width="100%" height={240}>
           <RadarChart data={radarData}>
-            <PolarGrid stroke="#3d2b1244" />
-            <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11, fill: '#d6b896' }} />
+            <PolarGrid stroke="#23232a" />
+            <PolarAngleAxis dataKey="axis" tick={{ fontSize: 11, fill: '#8a857d' }} />
             <Radar name="Receita Atual" dataKey="receita" stroke="#22c55e" fill="#22c55e" fillOpacity={0.25} strokeWidth={2} />
             <Radar name="Etanol 5% ABV" dataKey="etanol"  stroke="#ef4444" fill="#ef4444" fillOpacity={0.15} strokeWidth={1.5} strokeDasharray="5 3" />
             <Legend wrapperStyle={{ fontSize: 11 }} />
             <RechartsTooltip
               formatter={(v, name) => [`${v}%`, name]}
-              contentStyle={{ background: '#0a0500', border: '1px solid #451a03', borderRadius: 8, fontSize: 11 }}
+              contentStyle={{ background: '#1a1a1f', border: '1px solid #2a2a31', borderRadius: 8, fontSize: 11 }}
             />
           </RadarChart>
         </ResponsiveContainer>
@@ -218,29 +219,29 @@ export default function ZeroEthanolPanel({ profile }) {
           const etVal = Math.round(ETHANOL_BASELINE_AXES[key] * 100)
           const delta = val - etVal
           return (
-            <div key={key} className="bg-black/20 rounded-xl p-3 border border-amber-900/20">
+            <div key={key} className="bg-surface-1 rounded-xl p-3 border border-surface-line">
               <div className="flex items-center gap-1.5 mb-1">
-                <span>{info.icon}</span>
-                <span className="text-xs font-bold text-amber-300">{info.label}</span>
+                <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: info.color }} />
+                <span className="text-xs font-semibold text-stone-200">{info.label}</span>
                 <span className={`text-[10px] font-mono ml-auto ${delta >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                   {delta >= 0 ? '+' : ''}{delta}%
                 </span>
               </div>
-              <div className="h-1.5 bg-black/30 rounded-full overflow-hidden mb-1">
+              <div className="h-1.5 bg-surface-2/40 rounded-full overflow-hidden mb-1">
                 <div className="h-full rounded-full transition-all duration-700"
                   style={{ width: `${val}%`, background: info.color }} />
               </div>
-              <div className="text-[10px] text-amber-800 leading-tight">{info.desc}</div>
+              <div className="text-[10px] text-stone-500 leading-tight">{info.desc}</div>
             </div>
           )
         })}
       </div>
 
       {/* ── Active compounds table ── */}
-      <div className="bg-black/20 rounded-xl border border-amber-900/30 p-3">
-        <div className="text-xs text-amber-600 uppercase tracking-wider mb-2">Compostos Ativos Detectados</div>
+      <div className="bg-surface-1 rounded-xl border border-surface-line p-3">
+        <div className="text-xs text-stone-500 uppercase tracking-wider mb-2">Compostos Ativos Detectados</div>
         {activeCompounds.length === 0 ? (
-          <div className="text-xs text-amber-900/60 text-center py-4">
+          <div className="text-xs text-stone-600 text-center py-4">
             Adicione ervas/adjuntos GABAérgicos na receita para ativar o modo Zero-Etanol
           </div>
         ) : (
@@ -248,11 +249,11 @@ export default function ZeroEthanolPanel({ profile }) {
             {activeCompounds.map(({ key, label, mechanism, safe_range, color }) => {
               const val = profile?.[key] || 0
               return (
-                <div key={key} className="flex items-center gap-2 bg-black/20 rounded-lg px-3 py-2">
+                <div key={key} className="flex items-center gap-2 bg-surface-1 rounded-lg px-3 py-2">
                   <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: color }} />
-                  <span className="text-xs text-amber-300/80 w-24 flex-shrink-0">{label}</span>
-                  <span className="text-[10px] text-amber-700 flex-1">{mechanism}</span>
-                  <span className="text-[10px] text-amber-600 flex-shrink-0 font-mono">
+                  <span className="text-xs text-stone-200/80 w-24 flex-shrink-0">{label}</span>
+                  <span className="text-[10px] text-stone-500 flex-1">{mechanism}</span>
+                  <span className="text-[10px] text-stone-500 flex-shrink-0 font-mono">
                     {val < 0.1 ? val.toFixed(4) : val.toFixed(2)} mg/L
                   </span>
                 </div>
@@ -263,21 +264,26 @@ export default function ZeroEthanolPanel({ profile }) {
       </div>
 
       {/* ── Synergies ── */}
-      <div className="bg-black/20 rounded-xl border border-amber-900/20 overflow-hidden">
+      <div className="bg-surface-1 rounded-xl border border-surface-line overflow-hidden">
         <button
           onClick={() => setShowSynergies(!showSynergies)}
-          className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-amber-900/10 transition-colors">
-          <span className="text-xs font-medium text-amber-400/80">⚡ Sinergias Moleculares</span>
-          <span className="text-amber-700 text-xs">{showSynergies ? '▲' : '▼'}</span>
+          className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-surface-2 transition-colors duration-200 cursor-pointer">
+          <span className="flex items-center gap-2 text-xs font-medium text-stone-300">
+            <Zap size={13} strokeWidth={1.75} className="text-accent" />
+            Sinergias Moleculares
+          </span>
+          {showSynergies
+            ? <ChevronDown size={13} className="text-stone-600" />
+            : <ChevronRight size={13} className="text-stone-600" />}
         </button>
         {showSynergies && (
           <div className="px-3 pb-3 space-y-1.5">
             {SYNERGIES.map((syn, i) => (
-              <div key={i} className="flex items-start gap-2 bg-black/20 rounded-lg px-3 py-2">
+              <div key={i} className="flex items-start gap-2 bg-surface-1 rounded-lg px-3 py-2">
                 <span className="w-2 h-2 rounded-full flex-shrink-0 mt-1" style={{ background: synergyColor[syn.level] }} />
                 <div>
-                  <div className="text-xs font-semibold text-amber-300">{syn.a}</div>
-                  <div className="text-[10px] text-amber-700">{syn.effect}</div>
+                  <div className="text-xs font-semibold text-stone-200">{syn.a}</div>
+                  <div className="text-[10px] text-stone-500">{syn.effect}</div>
                 </div>
               </div>
             ))}
@@ -286,33 +292,33 @@ export default function ZeroEthanolPanel({ profile }) {
       </div>
 
       {/* ── Hepatic load comparison ── */}
-      <div className="bg-black/20 rounded-xl border border-amber-900/20 p-3">
-        <div className="text-xs text-amber-600 uppercase tracking-wider mb-2">Comparativo Hepático</div>
+      <div className="bg-surface-1 rounded-xl border border-surface-line p-3">
+        <div className="text-xs text-stone-500 uppercase tracking-wider mb-2">Comparativo Hepático</div>
         <div className="space-y-2 text-xs">
           <div>
             <div className="flex justify-between mb-0.5">
-              <span className="text-amber-400/70">Carga hepática (receita atual)</span>
+              <span className="text-stone-400">Carga hepática (receita atual)</span>
               <span className={`font-mono font-bold ${hepaticLoad < 20 ? 'text-green-400' : hepaticLoad < 50 ? 'text-yellow-400' : 'text-red-400'}`}>
                 {Math.round(hepaticLoad)}%
               </span>
             </div>
-            <div className="h-2 bg-black/30 rounded-full overflow-hidden">
+            <div className="h-2 bg-surface-2/40 rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-700"
                 style={{ width: `${hepaticLoad}%`, background: hepaticLoad < 20 ? '#22c55e' : hepaticLoad < 50 ? '#eab308' : '#ef4444' }} />
             </div>
           </div>
           <div>
             <div className="flex justify-between mb-0.5">
-              <span className="text-amber-400/70">Carga hepática (etanol 5% ref.)</span>
+              <span className="text-stone-400">Carga hepática (etanol 5% ref.)</span>
               <span className="font-mono font-bold text-red-400">62%</span>
             </div>
-            <div className="h-2 bg-black/30 rounded-full overflow-hidden">
+            <div className="h-2 bg-surface-2/40 rounded-full overflow-hidden">
               <div className="h-full bg-red-500/50 rounded-full" style={{ width: '62%' }} />
             </div>
           </div>
-          <div className="flex justify-between pt-1 border-t border-amber-900/20">
-            <span className="text-amber-600">Tempo de recuperação fisiológica</span>
-            <span className="font-mono text-amber-300 font-bold">
+          <div className="flex justify-between pt-1 border-t border-surface-line">
+            <span className="text-stone-500">Tempo de recuperação fisiológica</span>
+            <span className="font-mono text-stone-200 font-bold">
               {recoveryHours > 0 ? `~${recoveryHours}h` : '< 1h'}
             </span>
           </div>
@@ -320,9 +326,12 @@ export default function ZeroEthanolPanel({ profile }) {
       </div>
 
       {/* ── Mandatory disclaimer ── */}
-      <div className="bg-yellow-950/30 border border-yellow-700/40 rounded-xl p-3">
+      <div className="bg-yellow-950/25 border border-yellow-800/40 rounded-xl p-3">
         <div className="text-[11px] leading-relaxed text-yellow-200/70">
-          <div className="font-bold text-yellow-400 mb-1">⚠️ Aviso de Saúde — Leitura Obrigatória</div>
+          <div className="flex items-center gap-1.5 font-semibold text-yellow-400 mb-1.5">
+            <AlertTriangle size={13} strokeWidth={1.75} />
+            Aviso de Saúde — Leitura Obrigatória
+          </div>
           Esta simulação modela compostos que produzem efeitos fisiológicos reais. Interações medicamentosas são possíveis.
           <ul className="list-disc list-inside mt-1 space-y-0.5 text-yellow-300/60">
             {hasKava && <li>Kavalactonas interagem com benzodiazepínicos e álcool — NUNCA combinar</li>}

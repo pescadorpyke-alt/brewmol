@@ -31,6 +31,7 @@ frontend/coverage/
 # IDEs
 .vscode/
 .idea/
+.claude/
 *.suo
 *.ntvs*
 *.njsproj

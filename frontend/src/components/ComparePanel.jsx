@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Beer, Wheat, Leaf, FlaskConical, Pill, ChevronDown, ChevronRight } from 'lucide-react'
 
 // ── Baseline: standard commercial lager 5% ABV ───────────────────────────────
 const LAGER_5_BASELINE = {
@@ -40,7 +41,7 @@ const LAGER_5_BASELINE = {
 // ── Grouped fields ────────────────────────────────────────────────────────────
 const COMPARE_GROUPS = [
   {
-    label: '🍺 Fermentação',
+    label: 'Fermentação', Icon: Beer,
     fields: [
       { key: 'ethanol_abv',          label: 'ABV',              unit: '%',    lower_better: true  },
       { key: 'acetaldehyde_mg_L',    label: 'Acetaldeído',      unit: 'mg/L', lower_better: true  },
@@ -50,7 +51,7 @@ const COMPARE_GROUPS = [
     ]
   },
   {
-    label: '🌿 Lúpulo & Malte',
+    label: 'Lúpulo & Malte', Icon: Wheat,
     fields: [
       { key: 'iso_alpha_acids_mg_L', label: 'Iso-α-ácidos',    unit: 'mg/L', lower_better: false },
       { key: 'xanthohumol_mg_L',     label: 'Xanthumol',        unit: 'mg/L', lower_better: false },
@@ -61,7 +62,7 @@ const COMPARE_GROUPS = [
     ]
   },
   {
-    label: '🌼 Bioativos / Ervas',
+    label: 'Bioativos / Ervas', Icon: Leaf,
     fields: [
       { key: 'linalool_mg_L',           label: 'Linalool',        unit: 'mg/L', lower_better: false },
       { key: 'apigenin_mg_L',           label: 'Apigenina',       unit: 'mg/L', lower_better: false },
@@ -74,7 +75,7 @@ const COMPARE_GROUPS = [
     ]
   },
   {
-    label: '⚗️ Adaptógenos / SRS',
+    label: 'Adaptógenos / SRS', Icon: FlaskConical,
     fields: [
       { key: 'withanolides_mg_L', label: 'Withanolídeos',   unit: 'mg/L', lower_better: false },
       { key: 'rosavins_mg_L',     label: 'Rosavinas',        unit: 'mg/L', lower_better: false },
@@ -85,7 +86,7 @@ const COMPARE_GROUPS = [
     ]
   },
   {
-    label: '💊 Vitaminas & Minerais',
+    label: 'Vitaminas & Minerais', Icon: Pill,
     fields: [
       { key: 'vitamin_b6_mg_L',  label: 'Vitamina B6', unit: 'mg/L', lower_better: false },
       { key: 'folate_mg_L',      label: 'Folato',      unit: 'mg/L', lower_better: false },
@@ -151,17 +152,17 @@ function FieldBar({ fieldKey, label, unit, lower_better, p1, p2, l1, l2, mode })
   const nameB = mode === 'baseline' ? 'Lager 5% ABV' : l2
 
   return (
-    <div className="bg-black/20 rounded-lg p-3">
+    <div className="bg-surface-1 rounded-lg p-3">
       <div className="flex justify-between items-center mb-2">
-        <span className="text-xs text-amber-400/70">{label}</span>
-        <span className="text-xs text-amber-700">{unit}</span>
+        <span className="text-xs text-stone-400">{label}</span>
+        <span className="text-xs text-stone-500">{unit}</span>
       </div>
       <div className="mb-1">
         <div className="flex justify-between text-xs mb-0.5">
-          <span className={betterA ? 'text-amber-300 font-semibold' : 'text-amber-700'}>{nameA}</span>
-          <span className={`font-mono ${betterA ? 'text-amber-400' : 'text-amber-700'}`}>{fmt(v1)}</span>
+          <span className={betterA ? 'text-stone-200 font-semibold' : 'text-stone-500'}>{nameA}</span>
+          <span className={`font-mono ${betterA ? 'text-amber-400' : 'text-stone-500'}`}>{fmt(v1)}</span>
         </div>
-        <div className="h-2 bg-amber-900/20 rounded-full overflow-hidden">
+        <div className="h-2 bg-surface-3 rounded-full overflow-hidden">
           <div className="h-full bg-amber-500 rounded-full transition-all duration-700" style={{ width: `${(v1 / max * 100)}%` }} />
         </div>
       </div>
@@ -183,16 +184,16 @@ function SummaryRow({ label, v1, v2, unit, lower_better, l1, l2 }) {
   const betterA = lower_better ? v1 < v2 : v1 > v2
   const fmt = (v) => typeof v === 'number' ? (v < 0.01 ? v.toFixed(3) : v < 10 ? v.toFixed(1) : Math.round(v).toString()) : String(v)
   return (
-    <div className="flex items-center gap-2 py-1.5 px-3 rounded-lg bg-black/20">
-      <span className="text-xs text-amber-600 w-32 flex-shrink-0">{label}</span>
+    <div className="flex items-center gap-2 py-1.5 px-3 rounded-lg bg-surface-1">
+      <span className="text-xs text-stone-500 w-32 flex-shrink-0">{label}</span>
       <span className={`text-xs font-mono font-bold flex-1 ${betterA ? 'text-green-400' : 'text-amber-400'}`}>
         {fmt(v1)}{unit && ` ${unit}`}
-        <span className="text-amber-800 font-normal ml-1 text-[10px]">{l1}</span>
+        <span className="text-stone-500 font-normal ml-1 text-[10px]">{l1}</span>
       </span>
-      <span className="text-amber-900 text-xs">vs</span>
+      <span className="text-stone-600 text-xs">vs</span>
       <span className={`text-xs font-mono font-bold flex-1 text-right ${!betterA ? 'text-green-400' : 'text-purple-400'}`}>
         {fmt(v2)}{unit && ` ${unit}`}
-        <span className="text-amber-800 font-normal ml-1 text-[10px]">{l2}</span>
+        <span className="text-stone-500 font-normal ml-1 text-[10px]">{l2}</span>
       </span>
     </div>
   )
@@ -222,18 +223,18 @@ export default function ComparePanel({ profile1, profile2, label1 = 'Receita A',
       {/* Mode selector */}
       <div className="flex gap-2">
         <button onClick={() => setMode('baseline')}
-          className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+          className={`flex-1 py-2 rounded-lg text-[11px] font-medium border transition-colors duration-200 cursor-pointer ${
             mode === 'baseline'
-              ? 'bg-amber-700/40 text-amber-200 border-amber-600'
-              : 'bg-black/20 text-amber-700 border-amber-900/30 hover:border-amber-700/50'
+              ? 'bg-accent/12 text-accent border-accent/40'
+              : 'bg-surface-1 text-stone-500 border-surface-line hover:text-stone-300'
           }`}>
           vs Lager 5% ABV (baseline)
         </button>
         <button onClick={() => setMode('ab')}
-          className={`flex-1 py-1.5 rounded-lg text-xs font-medium border transition-all ${
+          className={`flex-1 py-2 rounded-lg text-[11px] font-medium border transition-colors duration-200 cursor-pointer ${
             mode === 'ab'
-              ? 'bg-purple-700/40 text-purple-200 border-purple-600'
-              : 'bg-black/20 text-amber-700 border-amber-900/30 hover:border-amber-700/50'
+              ? 'bg-purple-500/15 text-purple-300 border-purple-500/40'
+              : 'bg-surface-1 text-stone-500 border-surface-line hover:text-stone-300'
           }`}>
           A/B Receitas
         </button>
@@ -246,19 +247,19 @@ export default function ComparePanel({ profile1, profile2, label1 = 'Receita A',
       </div>
 
       {showEmpty && mode === 'ab' ? (
-        <div className="text-xs text-amber-900/60 text-center py-8">
+        <div className="text-xs text-stone-600 text-center py-8">
           <p>Simule uma receita, depois clique "Comparar" para carregar a segunda.</p>
-          <p className="mt-1 text-amber-800/40">O diff molecular aparecerá aqui.</p>
+          <p className="mt-1 text-stone-500/40">O diff molecular aparecerá aqui.</p>
         </div>
       ) : !p1 && mode === 'baseline' ? (
-        <div className="text-xs text-amber-900/60 text-center py-8">
+        <div className="text-xs text-stone-600 text-center py-8">
           Execute uma simulação para comparar com o baseline de lager 5%.
         </div>
       ) : (
         <>
           {/* ── Summary KPIs ── */}
-          <div className="bg-black/20 rounded-xl border border-amber-900/20 p-3">
-            <div className="text-xs text-amber-600 uppercase tracking-wider mb-2">Resumo Comparativo</div>
+          <div className="bg-surface-1 rounded-xl border border-surface-line p-3">
+            <div className="text-xs text-stone-500 uppercase tracking-wider mb-2">Resumo Comparativo</div>
             <div className="space-y-1">
               <SummaryRow label="Social Relax. Score" v1={srs1} v2={srs2}  unit="pts" lower_better={false} l1={l1} l2={l2} />
               <SummaryRow label="Carga Hepática"       v1={hep1} v2={hep2} unit="%"   lower_better={true}  l1={l1} l2={l2} />
@@ -270,24 +271,30 @@ export default function ComparePanel({ profile1, profile2, label1 = 'Receita A',
           {/* ── Molecule groups (accordion) ── */}
           {COMPARE_GROUPS.map((group, gi) => {
             const isOpen = expanded === gi
+            const { Icon } = group
             const hasData = group.fields.some(f => {
               const v1 = p1?.[f.key] ?? 0
               const v2 = p2?.[f.key] ?? 0
               return v1 > 0 || v2 > 0
             })
             return (
-              <div key={gi} className="border border-amber-900/30 rounded-xl overflow-hidden">
+              <div key={gi} className="border border-surface-line rounded-xl overflow-hidden bg-surface-1">
                 <button
                   onClick={() => setExpanded(isOpen ? null : gi)}
-                  className="w-full flex items-center justify-between px-3 py-2.5 bg-black/20 hover:bg-amber-900/10 transition-colors">
-                  <span className="text-xs font-medium text-amber-400/80">{group.label}</span>
+                  className="w-full flex items-center justify-between px-3 py-2.5 hover:bg-surface-2 transition-colors duration-200 cursor-pointer">
+                  <span className="flex items-center gap-2 text-xs font-medium text-stone-300">
+                    <Icon size={13} strokeWidth={1.75} className="text-stone-500" />
+                    {group.label}
+                  </span>
                   <div className="flex items-center gap-2">
-                    {!hasData && <span className="text-xs text-amber-900/50">sem dados</span>}
-                    <span className="text-amber-700 text-xs">{isOpen ? '▲' : '▼'}</span>
+                    {!hasData && <span className="text-[10px] text-stone-600">sem dados</span>}
+                    {isOpen
+                      ? <ChevronDown size={13} className="text-stone-600" />
+                      : <ChevronRight size={13} className="text-stone-600" />}
                   </div>
                 </button>
                 {isOpen && (
-                  <div className="p-2 space-y-2 bg-black/10">
+                  <div className="p-2 space-y-2 border-t border-surface-line/60">
                     {group.fields.map(({ key, label, unit, lower_better }) => (
                       <FieldBar
                         key={key}

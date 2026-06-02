@@ -68,13 +68,13 @@ const MOLECULE_GROUPS = {
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null
   return (
-    <div className="bg-black/90 border border-amber-900/60 rounded-lg p-3 text-xs">
-      <p className="text-amber-400 font-mono mb-2">{label}h de fermentação</p>
+    <div className="bg-surface-2 border border-surface-line rounded-lg p-3 text-xs shadow-raised">
+      <p className="text-amber-400 font-mono mb-2 tnum">{label}h de fermentação</p>
       {payload.map((p, i) => (
         <div key={i} className="flex items-center gap-2 mb-1">
           <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: p.color }} />
-          <span className="text-amber-200/70">{p.name}:</span>
-          <span className="text-amber-300 font-mono font-semibold">
+          <span className="text-stone-400">{p.name}:</span>
+          <span className="text-stone-200 font-mono font-semibold">
             {typeof p.value === 'number' ? p.value.toFixed(4).replace(/\.?0+$/, '') : p.value}
           </span>
         </div>
@@ -87,7 +87,7 @@ export default function MolecularChart({ data }) {
   const [activeGroup, setActiveGroup] = useState('fermentation')
 
   if (!data) return (
-    <div className="flex items-center justify-center h-64 text-amber-900/60 text-sm">
+    <div className="flex items-center justify-center h-64 text-stone-600 text-sm">
       Execute uma simulação para ver os gráficos
     </div>
   )
@@ -118,9 +118,9 @@ export default function MolecularChart({ data }) {
       <div className="flex flex-wrap gap-2 mb-4">
         {Object.entries(MOLECULE_GROUPS).map(([key, g]) => (
           <button key={key} onClick={() => setActiveGroup(key)}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-all ${activeGroup === key
-              ? 'bg-amber-700/60 text-amber-200 border border-amber-600'
-              : 'bg-black/20 text-amber-700 border border-amber-900/30 hover:border-amber-700/60'
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors duration-200 border cursor-pointer ${activeGroup === key
+              ? 'bg-accent/12 text-accent border-accent/40'
+              : 'bg-surface-1 text-stone-500 border-surface-line hover:text-stone-300'
             }`}>
             {g.label}
           </button>
@@ -128,27 +128,27 @@ export default function MolecularChart({ data }) {
       </div>
 
       {activeKeys.length === 0 ? (
-        <div className="flex items-center justify-center h-48 text-amber-900/50 text-sm border border-amber-900/20 rounded-xl">
+        <div className="flex items-center justify-center h-48 text-stone-600 text-sm border border-surface-line rounded-xl">
           Nenhum dado para este grupo na receita atual
         </div>
       ) : (
         <ResponsiveContainer width="100%" height={320}>
           <LineChart data={chartData} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#1c110500" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#1c1c20" />
             <XAxis
               dataKey="t"
-              label={{ value: 'Tempo (horas)', position: 'insideBottom', offset: -2, fill: '#92400e', fontSize: 11 }}
-              tick={{ fontSize: 10, fill: '#78350f' }}
+              label={{ value: 'Tempo (horas)', position: 'insideBottom', offset: -2, fill: '#6b6862', fontSize: 11 }}
+              tick={{ fontSize: 10, fill: '#8a857d' }}
               tickFormatter={v => `${v}h`}
             />
-            <YAxis yAxisId="left" tick={{ fontSize: 10, fill: '#78350f' }} width={45}
+            <YAxis yAxisId="left" tick={{ fontSize: 10, fill: '#8a857d' }} width={45}
               tickFormatter={v => v > 1 ? v.toFixed(1) : v.toFixed(3)} />
             {hasRightAxis && (
-              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fill: '#78350f' }} width={45}
+              <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fill: '#8a857d' }} width={45}
                 tickFormatter={v => v > 1 ? v.toFixed(1) : v.toFixed(3)} />
             )}
             <Tooltip content={<CustomTooltip />} />
-            <Legend wrapperStyle={{ fontSize: 11, color: '#d6b896' }} />
+            <Legend wrapperStyle={{ fontSize: 11, color: '#8a857d' }} />
             {activeKeys.map(({ key, label, color, yAxis }) => (
               <Line
                 key={key}

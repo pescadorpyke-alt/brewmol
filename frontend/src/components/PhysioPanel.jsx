@@ -1,12 +1,26 @@
 import React, { useState } from 'react'
+import { Heart, Brain, Droplet, Bone, Bug, Flame, BrainCircuit, Moon, ShieldCheck, Leaf } from 'lucide-react'
 import Tooltip from './Tooltip'
 import { MOLECULE_TOOLTIPS } from '../data/tooltips'
+
+// Lucide icon per physiological system (color comes from each system's `color`)
+const SYSTEM_ICONS = {
+  cardiovascular: Heart,
+  neural: Brain,
+  hepatic: Droplet,
+  osseous: Bone,
+  microbiota: Bug,
+  metabolic: Flame,
+  neuroprotection: BrainCircuit,
+  sleep: Moon,
+  immunity: ShieldCheck,
+  adaptogenic: Leaf,
+}
 
 // ── System definitions ───────────────────────────────────────────────────────
 const SYSTEMS = {
   cardiovascular: {
     label: 'Cardiovascular',
-    icon: '🫀',
     color: '#ec4899',
     glow: 'rgba(236,72,153,0.12)',
     border: 'border-pink-900/50',
@@ -42,7 +56,6 @@ const SYSTEMS = {
 
   neural: {
     label: 'Neural',
-    icon: '🧠',
     color: '#8b5cf6',
     glow: 'rgba(139,92,246,0.12)',
     border: 'border-violet-900/50',
@@ -73,7 +86,6 @@ const SYSTEMS = {
 
   hepatic: {
     label: 'Hepático',
-    icon: '🫁',
     color: '#ef4444',
     glow: 'rgba(239,68,68,0.12)',
     border: 'border-red-900/50',
@@ -102,10 +114,9 @@ const SYSTEMS = {
 
   osseous: {
     label: 'Ósseo',
-    icon: '🦴',
     color: '#f59e0b',
     glow: 'rgba(245,158,11,0.12)',
-    border: 'border-amber-900/50',
+    border: 'border-surface-line',
     bg: 'bg-amber-950/10',
     molecules: [
       { id: 'orthosilicic_acid',  label: 'Silício Si(OH)₄', key: 'silicon_mg_L',             unit: 'mg/L', dir: 'benefit' },
@@ -127,7 +138,6 @@ const SYSTEMS = {
 
   microbiota: {
     label: 'GI / Microbiota',
-    icon: '🦠',
     color: '#06b6d4',
     glow: 'rgba(6,182,212,0.12)',
     border: 'border-cyan-900/50',
@@ -153,7 +163,6 @@ const SYSTEMS = {
 
   metabolic: {
     label: 'Metabólico',
-    icon: '⚡',
     color: '#10b981',
     glow: 'rgba(16,185,129,0.12)',
     border: 'border-emerald-900/50',
@@ -181,7 +190,6 @@ const SYSTEMS = {
   // ── Novos 4 sistemas ──────────────────────────────────────────────────────────
   neuroprotection: {
     label: 'Neuroproteção',
-    icon: '🔬',
     color: '#a78bfa',
     glow: 'rgba(167,139,250,0.12)',
     border: 'border-purple-900/50',
@@ -213,7 +221,6 @@ const SYSTEMS = {
 
   sleep: {
     label: 'Sono / GABA',
-    icon: '😴',
     color: '#818cf8',
     glow: 'rgba(129,140,248,0.12)',
     border: 'border-indigo-900/50',
@@ -245,7 +252,6 @@ const SYSTEMS = {
 
   immunity: {
     label: 'Imunidade',
-    icon: '🛡️',
     color: '#34d399',
     glow: 'rgba(52,211,153,0.12)',
     border: 'border-green-900/50',
@@ -274,7 +280,6 @@ const SYSTEMS = {
 
   adaptogenic: {
     label: 'Adaptogênico',
-    icon: '⚗️',
     color: '#fb923c',
     glow: 'rgba(251,146,60,0.12)',
     border: 'border-orange-900/50',
@@ -335,11 +340,11 @@ function MolRow({ mol, profile }) {
 
   return (
     <div className={`flex items-center justify-between py-1.5 px-2 rounded-lg mb-1 transition-colors ${
-      hasValue ? 'bg-black/20' : 'opacity-30'
+      hasValue ? 'bg-surface-1' : 'opacity-30'
     }`}>
       <div className="flex items-center gap-2 min-w-0">
         <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: ds.dot }} />
-        <span className="text-xs text-amber-300/80 truncate">{mol.label}</span>
+        <span className="text-xs text-stone-200/80 truncate">{mol.label}</span>
         {tip && (
           <Tooltip data={{ ...tip, risk: mol.dir === 'harm' ? 'high' : mol.dir === 'dual' ? 'moderate' : 'safe' }} iconOnly delay={180}>
             <span />
@@ -350,7 +355,7 @@ function MolRow({ mol, profile }) {
         <span className="font-mono text-xs font-semibold text-amber-400">
           {hasValue ? fmt(val) : '—'}
         </span>
-        {hasValue && <span className="text-[10px] text-amber-700">{mol.unit}</span>}
+        {hasValue && <span className="text-[10px] text-stone-500">{mol.unit}</span>}
       </div>
     </div>
   )
@@ -362,7 +367,7 @@ export default function PhysioPanel({ profile }) {
   const [activeGroup, setActiveGroup] = useState(0)
 
   if (!profile) return (
-    <div className="flex items-center justify-center h-32 text-amber-900/60 text-sm">
+    <div className="flex items-center justify-center h-32 text-stone-600 text-sm">
       Execute uma simulação para ver o painel fisiológico
     </div>
   )
@@ -379,13 +384,13 @@ export default function PhysioPanel({ profile }) {
   return (
     <div>
       {/* ── Group tabs ── */}
-      <div className="flex gap-2 mb-3">
+      <div className="flex gap-2 mb-4">
         {SYSTEM_GROUPS.map((g, i) => (
           <button key={i} onClick={() => { setActiveGroup(i); setActive(SYSTEM_GROUPS[i].keys[0]) }}
-            className={`px-3 py-1 rounded-lg text-xs font-medium transition-all border ${
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-medium transition-colors duration-200 border cursor-pointer ${
               activeGroup === i
-                ? 'bg-amber-700/40 text-amber-200 border-amber-600'
-                : 'bg-black/20 text-amber-700 border-amber-900/30 hover:border-amber-700/50'
+                ? 'bg-accent/12 text-accent border-accent/40'
+                : 'bg-surface-1 text-stone-500 border-surface-line hover:text-stone-300'
             }`}>
             {g.label}
           </button>
@@ -399,19 +404,22 @@ export default function PhysioPanel({ profile }) {
           const sc = scores[key]
           const sc_color = scoreColor(sc)
           const isActive = key === active
+          const SIcon = SYSTEM_ICONS[key]
           return (
             <button key={key} onClick={() => setActive(key)}
-              className={`rounded-xl p-2.5 text-center transition-all border ${
-                isActive ? s.border : 'border-transparent hover:border-amber-900/40'
+              className={`rounded-xl p-2.5 text-center transition-colors duration-200 border cursor-pointer ${
+                isActive ? s.border : 'border-surface-line/60 hover:border-surface-line bg-surface-1'
               }`}
-              style={isActive ? { background: s.glow, boxShadow: `0 0 12px ${s.glow}` } : {}}>
-              <div className="text-xl mb-1">{s.icon}</div>
-              <div className="text-[10px] font-semibold text-amber-300/80 leading-tight mb-1">{s.label}</div>
-              <div className="h-1 bg-black/30 rounded-full overflow-hidden mb-1">
+              style={isActive ? { background: s.glow } : {}}>
+              <div className="flex justify-center mb-1.5">
+                <SIcon size={17} strokeWidth={1.5} style={{ color: isActive ? s.color : '#8a857d' }} />
+              </div>
+              <div className="text-[10px] font-medium text-stone-300 leading-tight mb-1.5">{s.label}</div>
+              <div className="h-1 bg-surface-3 rounded-full overflow-hidden mb-1">
                 <div className="h-full rounded-full transition-all duration-700"
                   style={{ width: `${sc}%`, background: sc_color }} />
               </div>
-              <div className="text-[10px] font-mono font-bold" style={{ color: sc_color }}>{sc}%</div>
+              <div className="text-[10px] font-mono font-semibold tnum" style={{ color: sc_color }}>{sc}%</div>
             </button>
           )
         })}
@@ -421,8 +429,8 @@ export default function PhysioPanel({ profile }) {
       <div className={`rounded-xl border ${sys.border} p-4 transition-all`} style={{ background: sys.glow }}>
         {/* Header */}
         <div className="flex items-center justify-between mb-3">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">{sys.icon}</span>
+          <div className="flex items-center gap-2.5">
+            {(() => { const I = SYSTEM_ICONS[active]; return <I size={22} strokeWidth={1.5} style={{ color: sys.color }} /> })()}
             <div>
               <div className="font-bold text-sm" style={{ color: sys.color }}>{sys.label}</div>
               <div className="text-[11px]" style={{ color: sColor }}>{scoreLabel(score)}</div>
@@ -430,12 +438,12 @@ export default function PhysioPanel({ profile }) {
           </div>
           <div className="text-right">
             <div className="font-mono text-2xl font-bold" style={{ color: sColor }}>{score}</div>
-            <div className="text-[10px] text-amber-700">/ 100</div>
+            <div className="text-[10px] text-stone-500">/ 100</div>
           </div>
         </div>
 
         {/* Score bar */}
-        <div className="h-2 bg-black/30 rounded-full overflow-hidden mb-4">
+        <div className="h-2 bg-surface-2/40 rounded-full overflow-hidden mb-4">
           <div className="h-full rounded-full transition-all duration-700"
             style={{ width: `${score}%`, background: `linear-gradient(90deg, ${sColor}88, ${sColor})` }} />
         </div>
@@ -450,7 +458,7 @@ export default function PhysioPanel({ profile }) {
           ].map(({ dir, label }) => (
             <div key={dir} className="flex items-center gap-1">
               <span className="w-2 h-2 rounded-full" style={{ background: dirStyle(dir).dot }} />
-              <span className="text-amber-700">{label}</span>
+              <span className="text-stone-500">{label}</span>
             </div>
           ))}
         </div>
@@ -476,16 +484,19 @@ export default function PhysioPanel({ profile }) {
         {[
           { label: 'Melhor sistema', val: Object.entries(scores).sort((a, b) => b[1] - a[1])[0] },
           { label: 'Atenção',        val: Object.entries(scores).sort((a, b) => a[1] - b[1])[0] },
-        ].map(({ label, val: [key, sc] }) => (
-          <div key={label} className="bg-black/20 rounded-lg p-2 border border-amber-900/20">
-            <div className="text-amber-700 mb-1">{label}</div>
-            <div className="flex items-center gap-2">
-              <span>{SYSTEMS[key].icon}</span>
-              <span className="text-amber-300 font-medium">{SYSTEMS[key].label}</span>
-              <span className="font-mono ml-auto" style={{ color: scoreColor(sc) }}>{sc}%</span>
+        ].map(({ label, val: [key, sc] }) => {
+          const SIcon = SYSTEM_ICONS[key]
+          return (
+            <div key={label} className="bg-surface-1 rounded-lg p-2.5 border border-surface-line">
+              <div className="text-stone-500 mb-1.5 text-[10px] uppercase tracking-wider">{label}</div>
+              <div className="flex items-center gap-2">
+                <SIcon size={14} strokeWidth={1.75} style={{ color: SYSTEMS[key].color }} />
+                <span className="text-stone-200 font-medium">{SYSTEMS[key].label}</span>
+                <span className="font-mono tnum ml-auto font-semibold" style={{ color: scoreColor(sc) }}>{sc}%</span>
+              </div>
             </div>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </div>
   )

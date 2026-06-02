@@ -1,4 +1,8 @@
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, Suspense, lazy } from 'react'
+import {
+  Activity, Layers, HeartPulse, GlassWater, Wand2, GitCompareArrows, SlidersHorizontal,
+  Beaker, Atom, GitBranch, Columns3, FlaskConical, ArrowLeftRight,
+} from 'lucide-react'
 import RecipeBuilder from './components/RecipeBuilder'
 import MolecularChart from './components/MolecularChart'
 import PhysioPanel from './components/PhysioPanel'
@@ -8,6 +12,9 @@ import OptimizePanel from './components/OptimizePanel'
 import ZeroEthanolPanel from './components/ZeroEthanolPanel'
 import ReversePage from './pages/ReversePage'
 import INGREDIENTS_DB from './data/ingredientsDb'
+
+// Lazy-loaded: pulls in smiles-drawer only when the Moléculas tab is opened
+const MoleculesExplorer = lazy(() => import('./pages/MoleculesExplorer'))
 
 // ── Default recipe ────────────────────────────────────────────────────────────
 const DEFAULT_RECIPE = {
@@ -329,14 +336,18 @@ async function callOptimize(baseParams, objective) {
 
 // ── Tabs ──────────────────────────────────────────────────────────────────────
 const TABS = [
-  { id: 'fermentation', label: 'Cinética' },
-  { id: 'profile',      label: 'Perfil' },
-  { id: 'physio',       label: 'Fisiologia' },
-  { id: 'zeroproof',    label: '🫗 Zero-Etanol', badge: true },
-  { id: 'reverse',      label: '🔮 Reverso',     badge: true },
-  { id: 'compare',      label: 'Comparar' },
-  { id: 'optimize',     label: 'Otimizar' },
+  { id: 'fermentation', label: 'Cinética',    icon: Activity },
+  { id: 'profile',      label: 'Perfil',      icon: Layers },
+  { id: 'physio',       label: 'Fisiologia',  icon: HeartPulse },
+  { id: 'zeroproof',    label: 'Zero-Etanol', icon: GlassWater,        badge: true },
+  { id: 'reverse',      label: 'Reverso',     icon: Wand2,             badge: true },
+  { id: 'molecules',    label: 'Moléculas',   icon: Atom,              badge: true },
+  { id: 'compare',      label: 'Comparar',    icon: Columns3 },
+  { id: 'optimize',     label: 'Otimizar',    icon: SlidersHorizontal },
 ]
+
+// Tabs that don't require a prior simulation
+const STANDALONE_TABS = ['reverse', 'molecules']
 
 // ── App ───────────────────────────────────────────────────────────────────────
 export default function App() {
@@ -390,20 +401,33 @@ export default function App() {
   ] : []
 
   return (
-    <div className="min-h-screen bg-[#0a0602]">
+    <div className="relative z-10 min-h-screen bg-surface-0">
       {/* Header */}
-      <header className="border-b border-amber-900/30 bg-black/50 backdrop-blur-sm sticky top-0 z-40">
+      <header className="border-b border-surface-line bg-surface-0/85 backdrop-blur-md sticky top-0 z-40">
         <div className="max-w-screen-xl mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span className="text-2xl">🍺</span>
+            {/* Molecule mark */}
+            <div className="grid place-items-center w-9 h-9 rounded-lg bg-surface-2 border border-surface-line">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="#f59e0b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="5" r="2.1" />
+                <circle cx="5" cy="16" r="2.1" />
+                <circle cx="19" cy="16" r="2.1" />
+                <path d="M11.1 6.9 6 14M12.9 6.9 18 14M7 16h10" />
+              </svg>
+            </div>
             <div>
-              <h1 className="font-bold text-amber-300 text-lg tracking-tight leading-none">BrewMol</h1>
-              <p className="text-xs text-amber-800">Simulador Molecular de Cerveja — 30+ moléculas rastreadas</p>
+              <h1 className="font-semibold text-stone-100 text-[15px] tracking-tightest leading-none">BrewMol</h1>
+              <p className="text-[11px] text-stone-500 mt-1">Simulador molecular de bebidas funcionais</p>
             </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-amber-800">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-            Motor ODE ativo
+          <div className="flex items-center gap-2 text-[11px] text-stone-500 font-mono border border-surface-line rounded-full px-3 py-1 bg-surface-1">
+            <span className="relative flex w-1.5 h-1.5">
+              <span className="absolute inline-flex w-full h-full rounded-full bg-emerald-500/50 animate-ping" />
+              <span className="relative inline-flex w-1.5 h-1.5 rounded-full bg-emerald-500" />
+            </span>
+            <span className="hidden sm:inline">RK45 · SciPy</span>
+            <span className="sm:hidden">ativo</span>
           </div>
         </div>
       </header>
@@ -415,24 +439,25 @@ export default function App() {
           <aside>
             <div className="sticky top-20">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold text-amber-400 uppercase tracking-wider">Receita</h2>
+                <h2 className="text-[11px] font-semibold text-stone-400 uppercase tracking-[0.18em]">Receita</h2>
                 {result && (
                   <button
                     onClick={() => setCompareMode(m => !m)}
-                    className={`text-xs px-3 py-1 rounded-lg border transition-all ${
+                    className={`flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-md border transition-colors duration-200 cursor-pointer ${
                       compareMode
-                        ? 'border-purple-500 text-purple-300 bg-purple-900/20'
-                        : 'border-amber-900/40 text-amber-700 hover:border-amber-600/60'
+                        ? 'border-accent/50 text-accent bg-accent/10'
+                        : 'border-surface-line text-stone-400 hover:text-stone-200 hover:border-stone-600'
                     }`}
                   >
-                    {compareMode ? '✓ Comparação ativa' : 'Comparar receitas'}
+                    <ArrowLeftRight size={12} strokeWidth={1.75} />
+                    {compareMode ? 'Comparação ativa' : 'Comparar'}
                   </button>
                 )}
               </div>
 
               {compareMode && (
-                <div className="mb-3 text-xs text-purple-400 bg-purple-900/20 border border-purple-900/40 rounded-lg px-3 py-2">
-                  Modifique a receita e clique Simular para comparação molecular lado a lado.
+                <div className="mb-3 text-[11px] leading-relaxed text-accent/90 bg-accent/8 border border-accent/25 rounded-lg px-3 py-2">
+                  Modifique a receita e clique em Simular para comparação molecular lado a lado.
                 </div>
               )}
 
@@ -449,9 +474,37 @@ export default function App() {
 
           {/* ── RIGHT: Results ── */}
           <main>
-            {/* Reverse tab — always accessible, no simulation required */}
+            {/* Tabs — always visible */}
+            <div className="flex gap-0.5 mb-5 border-b border-surface-line overflow-x-auto">
+              {TABS.map(tab => {
+                const Icon = tab.icon
+                const active = activeTab === tab.id
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`group flex items-center gap-1.5 px-3.5 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-200 border-b-2 -mb-px cursor-pointer ${
+                      active
+                        ? 'text-stone-100 border-accent'
+                        : 'text-stone-500 border-transparent hover:text-stone-300'
+                    }`}
+                  >
+                    <Icon size={14} strokeWidth={1.75}
+                      className={active ? 'text-accent' : 'text-stone-600 group-hover:text-stone-400 transition-colors'} />
+                    {tab.label}
+                    {tab.badge && (
+                      <span className="ml-0.5 text-[9px] font-semibold uppercase tracking-wide text-accent/90 bg-accent/12 border border-accent/25 rounded px-1 py-px">
+                        novo
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
+
+            {/* Standalone tabs — always accessible, no simulation required */}
             {activeTab === 'reverse' && (
-              <div className="bg-black/20 border border-amber-900/20 rounded-xl p-5">
+              <div className="bg-surface-1 border border-surface-line rounded-xl p-5 elev-1">
                 <ReversePage
                   currentRecipe={recipe}
                   onLoadRecipe={loadRecipeFromReverse}
@@ -459,72 +512,80 @@ export default function App() {
               </div>
             )}
 
-            {activeTab !== 'reverse' && (!result ? (
-              <div className="flex flex-col items-center justify-center min-h-[500px] text-center">
-                <div className="text-7xl mb-6 opacity-10 select-none">⚗️</div>
-                <h3 className="text-amber-700 text-xl font-medium mb-3">Configure e simule sua cerveja</h3>
-                <p className="text-amber-900/50 text-sm max-w-lg leading-relaxed">
-                  Selecione maltes, lúpulos, ervas e adjuntos no painel esquerdo.
-                  Passe o mouse nos ícones <span className="text-amber-600">❓</span> para ver
-                  a bioquímica de cada ingrediente e parâmetro.
+            {activeTab === 'molecules' && (
+              <div className="bg-surface-1 border border-surface-line rounded-xl p-5 elev-1">
+                <Suspense fallback={
+                  <div className="flex items-center justify-center h-64 gap-2 text-stone-500 text-sm">
+                    <span className="w-4 h-4 border-2 border-stone-700 border-t-accent rounded-full animate-spin" />
+                    Carregando visualizador molecular…
+                  </div>
+                }>
+                  <MoleculesExplorer />
+                </Suspense>
+              </div>
+            )}
+
+            {!STANDALONE_TABS.includes(activeTab) && (!result ? (
+              <div className="flex flex-col items-center justify-center min-h-[500px] text-center px-4">
+                <div className="grid place-items-center w-16 h-16 rounded-2xl bg-surface-1 border border-surface-line mb-6">
+                  <FlaskConical size={26} strokeWidth={1.25} className="text-stone-600" />
+                </div>
+                <h3 className="text-stone-200 text-lg font-medium mb-2.5 tracking-tight">Configure e simule sua receita</h3>
+                <p className="text-stone-500 text-sm max-w-md leading-relaxed">
+                  Selecione ingredientes no painel à esquerda e execute a simulação molecular.
+                  Passe o cursor sobre os rótulos para ver a bioquímica de cada composto.
                 </p>
-                <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-amber-900/40 max-w-lg">
-                  {['🌾 8 maltes', '🌿 6 lúpulos', '🌿 18 ervas', '🍯 8 adjuntos', '🍄 5 adaptóg.', '🫗 GABAérgicos', '⚗️ 10 sistemas', '🧬 50+ moléculas', '🔮 Cálc. reverso', '🏆 Top 5 receitas'].map(s => (
-                    <div key={s} className="border border-amber-900/20 rounded-lg py-2 px-1 text-center">{s}</div>
+                <div className="mt-9 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl w-full">
+                  {[
+                    { icon: Beaker,     label: 'Motor ODE',      sub: 'RK45 · 3 estágios' },
+                    { icon: Atom,       label: '50+ moléculas',  sub: 'rastreadas' },
+                    { icon: HeartPulse, label: '10 sistemas',    sub: 'fisiológicos' },
+                    { icon: Wand2,      label: 'Cálculo reverso', sub: 'top-5 receitas' },
+                  ].map(({ icon: Icon, label, sub }) => (
+                    <div key={label}
+                      className="flex flex-col items-start gap-2 border border-surface-line bg-surface-1 rounded-xl py-3.5 px-4 text-left">
+                      <Icon size={17} strokeWidth={1.5} className="text-accent/80" />
+                      <div>
+                        <div className="text-[13px] text-stone-300 font-medium leading-tight">{label}</div>
+                        <div className="text-[11px] text-stone-600 mt-0.5">{sub}</div>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
             ) : (
               <>
                 {/* Summary bar */}
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div className="flex flex-wrap gap-2 mb-5">
                   {summaryStats.map(({ label, val, color }) => (
-                    <div key={label} className="bg-black/30 border border-amber-900/20 rounded-lg px-3 py-1.5">
-                      <div className={`font-mono text-sm font-bold ${color}`}>{val}</div>
-                      <div className="text-[10px] text-amber-800">{label}</div>
+                    <div key={label} className="bg-surface-1 border border-surface-line rounded-lg px-3.5 py-2 min-w-[78px]">
+                      <div className={`font-mono text-sm font-semibold tnum ${color}`}>{val}</div>
+                      <div className="text-[10px] text-stone-500 uppercase tracking-wider mt-0.5">{label}</div>
                     </div>
                   ))}
                   {profile?.thujone_mg_L > 0 && (
-                    <div className={`border rounded-lg px-3 py-1.5 ${profile.thujone_mg_L > 0.5 ? 'border-red-800 bg-red-950/20' : 'border-yellow-800 bg-yellow-950/20'}`}>
-                      <div className={`font-mono text-sm font-bold ${profile.thujone_mg_L > 0.5 ? 'text-red-400' : 'text-yellow-400'}`}>
+                    <div className={`rounded-lg px-3.5 py-2 border ${profile.thujone_mg_L > 0.5 ? 'border-red-900/60 bg-red-950/30' : 'border-yellow-900/50 bg-yellow-950/20'}`}>
+                      <div className={`font-mono text-sm font-semibold tnum ${profile.thujone_mg_L > 0.5 ? 'text-red-400' : 'text-yellow-400'}`}>
                         {profile.thujone_mg_L.toFixed(3)} mg/L
                       </div>
-                      <div className="text-[10px] text-amber-800">Thujone {profile.thujone_mg_L > 0.5 ? '⛔' : '⚠️'}</div>
+                      <div className={`text-[10px] uppercase tracking-wider mt-0.5 ${profile.thujone_mg_L > 0.5 ? 'text-red-500/80' : 'text-yellow-600/80'}`}>
+                        Thujone {profile.thujone_mg_L > 0.5 ? '· acima do limite' : '· atenção'}
+                      </div>
                     </div>
                   )}
                 </div>
 
-                {/* Tabs */}
-                <div className="flex gap-0.5 mb-4 border-b border-amber-900/20">
-                  {TABS.map(tab => (
-                    <button
-                      key={tab.id}
-                      onClick={() => setActiveTab(tab.id)}
-                      className={`px-4 py-2 text-xs font-medium transition-all border-b-2 -mb-px relative ${
-                        activeTab === tab.id
-                          ? 'text-amber-300 border-amber-500'
-                          : 'text-amber-800 border-transparent hover:text-amber-600'
-                      }`}
-                    >
-                      {tab.label}
-                      {tab.badge && (
-                        <span className="ml-1 text-[9px] bg-green-700/60 text-green-300 rounded px-1">NEW</span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-
                 {/* Tab panels */}
-                <div className="bg-black/20 border border-amber-900/20 rounded-xl p-5">
+                <div className="bg-surface-1 border border-surface-line rounded-xl p-5 elev-1">
                   {activeTab === 'fermentation' && (
                     <div>
-                      <h3 className="text-sm font-semibold text-amber-400 mb-4">Cinética Molecular — Fermentação</h3>
+                      <h3 className="text-sm font-semibold text-stone-200 mb-4">Cinética Molecular — Fermentação</h3>
                       <MolecularChart data={fermData} />
                       {result.mashing && (
-                        <div className="mt-4 pt-4 border-t border-amber-900/20 flex flex-wrap gap-4 text-xs text-amber-700">
-                          <span>Eficiência: <strong className="text-amber-500">{result.mashing.efficiency_percent}%</strong></span>
-                          <span>α-amilase: <strong className="text-amber-500">{Math.round((result.mashing.alpha_amylase_activity || 0) * 100)}%</strong></span>
-                          <span>β-amilase: <strong className="text-amber-500">{Math.round((result.mashing.beta_amylase_activity || 0) * 100)}%</strong></span>
+                        <div className="mt-4 pt-4 border-t border-surface-line flex flex-wrap gap-5 text-xs text-stone-500">
+                          <span>Eficiência: <strong className="text-stone-300 font-mono tnum font-medium">{result.mashing.efficiency_percent}%</strong></span>
+                          <span>α-amilase: <strong className="text-stone-300 font-mono tnum font-medium">{Math.round((result.mashing.alpha_amylase_activity || 0) * 100)}%</strong></span>
+                          <span>β-amilase: <strong className="text-stone-300 font-mono tnum font-medium">{Math.round((result.mashing.beta_amylase_activity || 0) * 100)}%</strong></span>
                         </div>
                       )}
                     </div>
@@ -532,22 +593,22 @@ export default function App() {
 
                   {activeTab === 'profile' && (
                     <div>
-                      <h3 className="text-sm font-semibold text-amber-400 mb-4">Perfil Molecular Final</h3>
+                      <h3 className="text-sm font-semibold text-stone-200 mb-4">Perfil Molecular Final</h3>
                       <FinalProfile profile={profile} mashEfficiency={result.mashing?.efficiency_percent} />
                     </div>
                   )}
 
                   {activeTab === 'physio' && (
                     <div>
-                      <h3 className="text-sm font-semibold text-amber-400 mb-4">Impacto Fisiológico por Sistema</h3>
+                      <h3 className="text-sm font-semibold text-stone-200 mb-4">Impacto Fisiológico por Sistema</h3>
                       <PhysioPanel profile={profile} />
                     </div>
                   )}
 
                   {activeTab === 'zeroproof' && (
                     <div>
-                      <h3 className="text-sm font-semibold text-amber-400 mb-1">Zero-Ethanol Experience</h3>
-                      <p className="text-xs text-amber-800 mb-4">
+                      <h3 className="text-sm font-semibold text-stone-200 mb-1">Experiência Zero-Etanol</h3>
+                      <p className="text-xs text-stone-500 mb-4 leading-relaxed max-w-2xl">
                         Modelo neuroquímico de substituição — Social Relaxation Score (SRS) comparado ao etanol 5% ABV.
                         Adicione adaptógenos, GABAérgicos e moduladores na receita para ativar este painel.
                       </p>
@@ -557,10 +618,10 @@ export default function App() {
 
                   {activeTab === 'compare' && (
                     <div>
-                      <h3 className="text-sm font-semibold text-amber-400 mb-2">Comparação Molecular</h3>
+                      <h3 className="text-sm font-semibold text-stone-200 mb-2">Comparação Molecular</h3>
                       {!compareResult && (
-                        <p className="text-xs text-amber-700 mb-4">
-                          Clique em "Comparar receitas" no painel esquerdo, modifique ingredientes e simule novamente.
+                        <p className="text-xs text-stone-500 mb-4 leading-relaxed max-w-2xl">
+                          Clique em "Comparar" no painel esquerdo, modifique ingredientes e simule novamente.
                         </p>
                       )}
                       <ComparePanel
@@ -574,7 +635,7 @@ export default function App() {
 
                   {activeTab === 'optimize' && (
                     <div>
-                      <h3 className="text-sm font-semibold text-amber-400 mb-4">Motor de Otimização</h3>
+                      <h3 className="text-sm font-semibold text-stone-200 mb-4">Motor de Otimização</h3>
                       <OptimizePanel recipe={recipe} onOptimize={optimize} loading={loading} />
                     </div>
                   )}
@@ -585,8 +646,11 @@ export default function App() {
         </div>
       </div>
 
-      <footer className="border-t border-amber-900/20 mt-8 py-4 text-center text-xs text-amber-900/40">
-        BrewMol — SciPy RK45 ODEs · Monod + Luedeking-Piret · 50+ moléculas · 10 sistemas fisiológicos · 50+ ingredientes · Social Relaxation Score (SRS)
+      <footer className="border-t border-surface-line mt-10 py-5">
+        <div className="max-w-screen-xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] text-stone-600">
+          <span className="font-mono">SciPy RK45 · Monod + Luedeking-Piret</span>
+          <span>50+ moléculas · 10 sistemas fisiológicos · Social Relaxation Score</span>
+        </div>
       </footer>
     </div>
   )
